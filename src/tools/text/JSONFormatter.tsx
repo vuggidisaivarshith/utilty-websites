@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { ToolLayout } from '../../components/layout/ToolLayout';
 import { getToolById } from '../../registry/tools';
 import { Copy, Check, CheckCircle2, AlertCircle } from 'lucide-react';
+import { useToast } from '../../context/ToastContext';
 
 export const JSONFormatter: React.FC = () => {
   const tool = getToolById('json-formatter-validator')!;
+  const { showToast } = useToast();
   const [inputJson, setInputJson] = useState<string>(
     JSON.stringify(
       {
@@ -53,6 +55,7 @@ export const JSONFormatter: React.FC = () => {
   const handleCopy = () => {
     navigator.clipboard.writeText(inputJson);
     setCopied(true);
+    showToast('JSON copied to clipboard', 'success');
     setTimeout(() => setCopied(false), 2000);
   };
 

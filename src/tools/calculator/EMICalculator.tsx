@@ -2,9 +2,12 @@ import React, { useState, useId } from 'react';
 import { ToolLayout } from '../../components/layout/ToolLayout';
 import { getToolById } from '../../registry/tools';
 import { IndianRupee, DollarSign, Copy, Check } from 'lucide-react';
+import { useToast } from '../../context/ToastContext';
+import { InlineAlert } from '../../components/ui/Feedback';
 
 export const EMICalculator: React.FC = () => {
   const tool = getToolById('emi-calculator')!;
+  const { showToast } = useToast();
   const [loanAmount, setLoanAmount] = useState<number>(1000000);
   const [interestRate, setInterestRate] = useState<number>(8.5);
   const [tenureYears, setTenureYears] = useState<number>(20);
@@ -14,6 +17,15 @@ export const EMICalculator: React.FC = () => {
   const amountSliderId = useId();
   const rateSliderId = useId();
   const tenureSliderId = useId();
+
+  const validationError =
+    loanAmount <= 0
+      ? 'Loan amount must be greater than zero.'
+      : tenureYears <= 0
+      ? 'Loan tenure must be at least 1 year.'
+      : interestRate < 0 || interestRate > 50
+      ? 'Interest rate must be between 0% and 50%.'
+      : null;
 
   // EMI Formula: E = P * r * (1 + r)^n / ((1 + r)^n - 1)
   const monthlyRate = interestRate / 12 / 100;
@@ -38,6 +50,7 @@ export const EMICalculator: React.FC = () => {
     const text = `Loan Amount: ${currency}${loanAmount.toLocaleString()}\nInterest Rate: ${interestRate}%\nTenure: ${tenureYears} years\nMonthly EMI: ${currency}${Math.round(emi).toLocaleString()}\nTotal Interest: ${currency}${Math.round(totalInterest).toLocaleString()}\nTotal Payment: ${currency}${Math.round(totalPayment).toLocaleString()}`;
     navigator.clipboard.writeText(text);
     setCopied(true);
+    showToast('EMI summary copied to clipboard', 'success');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -77,6 +90,10 @@ export const EMICalculator: React.FC = () => {
                 <DollarSign className="w-3.5 h-3.5 mr-0.5" /> USD ($)
               </button>
             </div>
+          </div>
+
+          <div className="mt-4 space-y-4">
+            {validationError && <InlineAlert type="error" message={validationError} />}
           </div>
 
           {/* Loan Amount */}

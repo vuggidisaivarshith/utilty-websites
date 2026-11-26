@@ -15,9 +15,14 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'recent'>('all');
+  const [activeIndex, setActiveIndex] = useState<number>(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { favorites, recentTools, addRecentTool } = useFavorites();
+
+  useEffect(() => {
+    setActiveIndex(0);
+  }, [query, selectedCategory, activeTab]);
 
   useEffect(() => {
     if (isOpen) {
@@ -60,10 +65,34 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
     navigate(tool.path);
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      onClose();
+      return;
+    }
+    if (filteredTools.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % filteredTools.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev - 1 + filteredTools.length) % filteredTools.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = filteredTools[activeIndex] || filteredTools[0];
+      if (target) handleSelectTool(target);
+    }
+  };
+
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 px-4 pb-6 bg-[#172B3A]/60 backdrop-blur-sm transition-opacity"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Global tool search"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 px-4 pb-6 bg-[#172B3A]/60 backdrop-blur-sm transition-opacity motion-medium"
       onClick={onClose}
+      onKeyDown={handleKeyDown}
     >
       <div 
         className="w-full max-w-2xl bg-white dark:bg-[#1A242D] rounded-xl shadow-2xl border border-[#E9E7DF] dark:border-[#273541] overflow-hidden flex flex-col max-h-[85vh]"
@@ -151,11 +180,19 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
         {/* Results List */}
         <div className="flex-1 overflow-y-auto p-2 divide-y divide-[#E9E7DF]/60 dark:divide-[#273541]/60">
           {filteredTools.length > 0 ? (
-            filteredTools.map((tool) => (
-              <div
+            filteredTools.map((tool, index) => {
+              const isHighlighted = index === activeIndex;
+              return (
+              <button
+                type="button"
                 key={tool.id}
+                onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => handleSelectTool(tool)}
-                className="p-3 rounded-lg hover:bg-[#F7F6F2] dark:hover:bg-[#121A21] cursor-pointer group flex items-center justify-between transition-colors min-h-[44px]"
+                className={`w-full text-left p-3 rounded-lg cursor-pointer group flex items-center justify-between transition-colors motion-standard min-h-[44px] ${
+                  isHighlighted
+                    ? 'bg-[#F7F6F2] dark:bg-[#121A21] ring-1 ring-[#347568]/40'
+                    : 'hover:bg-[#F7F6F2] dark:hover:bg-[#121A21]'
+                }`}
               >
                 <div className="flex items-center space-x-3 min-w-0 pr-3">
                   <div className="w-8 h-8 rounded-lg bg-[#EBF2F0] dark:bg-[#182E29] text-[#347568] dark:text-[#479585] flex items-center justify-center flex-shrink-0">
@@ -163,10 +200,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center space-x-2">
-                      <span className="font-semibold text-sm text-[#172B3A] dark:text-[#F2F4F7] group-hover:text-[#347568] dark:group-hover:text-[#479585] truncate">
+                      <span className={`font-semibold text-sm truncate ${isHighlighted ? 'text-[#347568] dark:text-[#479585]' : 'text-[#172B3A] dark:text-[#F2F4F7]'}`}>
                         {tool.name}
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#F7F6F2] dark:bg-[#121A21] text-[#52616B] dark:text-[#94A3B8] border border-[#E9E7DF] dark:border-[#273541]">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-white dark:bg-[#1A242D] text-[#52616B] dark:text-[#94A3B8] border border-[#E9E7DF] dark:border-[#273541]">
                         {tool.subcategory}
                       </span>
                     </div>
@@ -176,12 +213,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                   </div>
                 </div>
 
-                <div className="flex items-center space-x-2 flex-shrink-0 text-[#52616B] group-hover:text-[#347568] dark:group-hover:text-[#479585]">
+                <div className={`flex items-center space-x-2 flex-shrink-0 ${isHighlighted ? 'text-[#347568] dark:text-[#479585]' : 'text-[#52616B]'}`}>
                   <span className="text-xs font-semibold hidden sm:inline">Open</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                  <ArrowRight className="w-4 h-4" />
                 </div>
-              </div>
-            ))
+              </button>
+              );
+            })
           ) : (
             <div className="text-center py-12 px-4">
               <Search className="w-8 h-8 text-[#52616B] mx-auto mb-2 opacity-40" />

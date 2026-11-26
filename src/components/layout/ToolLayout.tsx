@@ -7,6 +7,7 @@ import { AdSlot } from '../common/AdSlot';
 import { ToolCard } from '../common/ToolCard';
 import { getRelatedTools } from '../../registry/tools';
 import { useFavorites } from '../../context/FavoritesContext';
+import { useToast } from '../../context/ToastContext';
 import { SEOHead } from '../common/SEOHead';
 
 interface ToolLayoutProps {
@@ -27,6 +28,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   assumptions
 }) => {
   const { isFavorite, toggleFavorite } = useFavorites();
+  const { showToast } = useToast();
   const [copiedShare, setCopiedShare] = useState(false);
   const favorite = isFavorite(tool.id);
   const relatedTools = getRelatedTools(tool, 3);
@@ -34,7 +36,15 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
     setCopiedShare(true);
+    showToast('Tool link copied to clipboard', 'success');
     setTimeout(() => setCopiedShare(false), 2000);
+  };
+
+  const handleReset = () => {
+    if (onReset) {
+      onReset();
+      showToast('Inputs reset to default values', 'info');
+    }
   };
 
   const breadcrumbs = [
@@ -87,8 +97,8 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
           <div className="flex items-center space-x-2 flex-shrink-0">
             {onReset && (
               <button
-                onClick={onReset}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#52616B] dark:text-[#94A3B8] bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] hover:text-[#172B3A] hover:border-[#347568] transition-colors flex items-center space-x-1.5 shadow-subtle min-h-[36px]"
+                onClick={handleReset}
+                className="px-3 py-1.5 rounded-[10px] text-xs font-medium text-[#52616B] dark:text-[#94A3B8] bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] hover:text-[#172B3A] hover:border-[#347568] transition-colors motion-standard press-scale flex items-center space-x-1.5 shadow-subtle min-h-[38px]"
                 title="Reset fields to defaults"
               >
                 <RotateCcw className="w-3.5 h-3.5" />

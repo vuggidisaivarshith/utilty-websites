@@ -1,64 +1,96 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ToolLayout } from '../../components/layout/ToolLayout';
 import { getToolById } from '../../registry/tools';
-import { Upload, Download, Shield, Check, Image as ImageIcon } from 'lucide-react';
+import { Download, Shield, Image as ImageIcon } from 'lucide-react';
+import { FileUploader } from '../../components/ui/FileUploader';
+import { Button } from '../../components/ui/Button';
+import { InlineAlert } from '../../components/ui/Feedback';
+import { useToast } from '../../context/ToastContext';
 
 export const ImageCompressor: React.FC = () => {
   const tool = getToolById('image-compressor')!;
+  const { showToast } = useToast();
   const [quality, setQuality] = useState<number>(80);
   const [targetFormat, setTargetFormat] = useState<'image/jpeg' | 'image/png' | 'image/webp'>('image/webp');
   const [originalFile, setOriginalFile] = useState<File | null>(null);
   const [originalSize, setOriginalSize] = useState<number>(0);
   const [compressedBlob, setCompressedBlob] = useState<Blob | null>(null);
   const [compressedSize, setCompressedSize] = useState<number>(0);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [compressedUrl, setCompressedUrl] = useState<string | null>(null);
+  const [isProcessing, setIsProcessing] = useState<boolean>(false);
+  const [processError, setProcessError] = useState<string | null>(null);
 
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    return () => {
+      if (compressedUrl) URL.revokeObjectURL(compressedUrl);
+    };
+  }, [compressedUrl]);
 
   const processCompression = (file: File, q: number, format: string) => {
+    setIsProcessing(true);
+    setProcessError(null);
     const reader = new FileReader();
+    reader.onerror = () => {
+      setIsProcessing(false);
+      setProcessError('Unable to read the selected file. Please verify the file is not corrupt.');
+      showToast('Unable to read image file', 'error');
+    };
     reader.onload = () => {
       const img = new Image();
+      img.onerror = () => {
+        setIsProcessing(false);
+        setProcessError('The selected file could not be decoded as a valid image.');
+        showToast('Invalid or corrupt image file', 'error');
+      };
       img.src = reader.result as string;
       img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.width;
-        canvas.height = img.height;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) {
+            setIsProcessing(false);
+            setProcessError('Your browser does not support HTML5 Canvas image processing.');
+            return;
+          }
 
-        // If target is JPEG and original had transparency, fill white background
-        if (format === 'image/jpeg') {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
-        ctx.drawImage(img, 0, 0);
+          if (format === 'image/jpeg') {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+          ctx.drawImage(img, 0, 0);
 
-        canvas.toBlob(
-          (blob) => {
-            if (blob) {
+          canvas.toBlob(
+            (blob) => {
+              setIsProcessing(false);
+              if (!blob) {
+                setProcessError('Canvas compression failed for this format. Try WebP or JPG.');
+                return;
+              }
               setCompressedBlob(blob);
               setCompressedSize(blob.size);
-              setCompressedUrl(URL.createObjectURL(blob));
-            }
-          },
-          format,
-          q / 100
-        );
+              setCompressedUrl((prev) => {
+                if (prev) URL.revokeObjectURL(prev);
+                return URL.createObjectURL(blob);
+              });
+            },
+            format,
+            q / 100
+          );
+        } catch {
+          setIsProcessing(false);
+          setProcessError('Unexpected browser error while compressing image.');
+        }
       };
     };
     reader.readAsDataURL(file);
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      setOriginalFile(file);
-      setOriginalSize(file.size);
-      setPreviewUrl(URL.createObjectURL(file));
-      processCompression(file, quality, targetFormat);
-    }
+  const handleFileSelect = (file: File) => {
+    setOriginalFile(file);
+    setOriginalSize(file.size);
+    processCompression(file, quality, targetFormat);
   };
 
   const handleQualityChange = (newQ: number) => {
@@ -82,16 +114,19 @@ export const ImageCompressor: React.FC = () => {
     link.href = compressedUrl;
     link.download = `optimized-image.${ext}`;
     link.click();
+    showToast(`Downloaded optimized-image.${ext}`, 'success');
   };
 
   const handleReset = () => {
+    if (compressedUrl) URL.revokeObjectURL(compressedUrl);
     setOriginalFile(null);
-    setPreviewUrl(null);
     setCompressedUrl(null);
+    setCompressedBlob(null);
     setOriginalSize(0);
     setCompressedSize(0);
     setQuality(80);
     setTargetFormat('image/webp');
+    setProcessError(null);
   };
 
   const savingsPercent = originalSize > 0 && compressedSize > 0
@@ -125,23 +160,22 @@ export const ImageCompressor: React.FC = () => {
           </div>
 
           {/* Upload Button */}
-          <div>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleFileUpload}
-              className="hidden"
+          <FileUploader
+            accept="image/*"
+            maxSizeMB={25}
+            selectedFile={originalFile}
+            onFileSelect={handleFileSelect}
+            onClear={handleReset}
+            helperText="Supports JPG, PNG, WebP. Browser-side compression only"
+          />
+
+          {processError && (
+            <InlineAlert
+              type="error"
+              message={processError}
+              onRetry={() => originalFile && processCompression(originalFile, quality, targetFormat)}
             />
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="w-full py-6 rounded-xl border-2 border-dashed border-[#E9E7DF] dark:border-[#273541] hover:border-[#347568] hover:bg-[#F7F6F2] dark:hover:bg-[#121A21] text-[#347568] font-semibold text-sm flex flex-col items-center justify-center space-y-2 transition-colors min-h-[44px]"
-            >
-              <Upload className="w-6 h-6" />
-              <span>{originalFile ? 'Change Selected Image' : 'Select Image to Compress'}</span>
-              <span className="text-[11px] text-[#52616B] dark:text-[#94A3B8] font-normal">Processed directly in your browser</span>
-            </button>
-          </div>
+          )}
 
           {/* Target Format */}
           <div>
@@ -263,18 +297,21 @@ export const ImageCompressor: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-[#E9E7DF] dark:border-[#273541] flex items-center justify-between">
+          <div className="mt-6 pt-4 border-t border-[#E9E7DF] dark:border-[#273541] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span className="text-xs text-[#52616B] dark:text-[#94A3B8]">
               Processed locally with HTML5 Canvas API
             </span>
-            <button
+            <Button
+              type="button"
               onClick={handleDownload}
               disabled={!compressedUrl}
-              className="px-6 py-2.5 rounded-lg bg-[#347568] hover:bg-[#295C52] disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center space-x-2 transition-colors min-h-[44px]"
+              isLoading={isProcessing}
+              loadingText="Compressing..."
+              fullWidthMobile
             >
               <Download className="w-4 h-4" />
               <span>Download Compressed</span>
-            </button>
+            </Button>
           </div>
         </div>
       </div>

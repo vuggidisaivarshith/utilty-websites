@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from '../context/ThemeContext';
 import { FavoritesProvider } from '../context/FavoritesContext';
+import { ToastProvider } from '../context/ToastContext';
+import { ErrorBoundary } from '../components/common/ErrorBoundary';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { SearchModal } from '../components/search/SearchModal';
@@ -24,9 +26,11 @@ export const App: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
-    <ThemeProvider>
-      <FavoritesProvider>
-        <BrowserRouter>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <ToastProvider>
+          <FavoritesProvider>
+            <BrowserRouter>
           <div className="flex flex-col min-h-screen">
             <Header onOpenSearch={() => setSearchOpen(true)} />
             
@@ -64,9 +68,11 @@ export const App: React.FC = () => {
             {/* Global Quick Search Modal (Cmd+K / Ctrl+K) */}
             <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
           </div>
-        </BrowserRouter>
-      </FavoritesProvider>
-    </ThemeProvider>
+            </BrowserRouter>
+          </FavoritesProvider>
+        </ToastProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 };
 

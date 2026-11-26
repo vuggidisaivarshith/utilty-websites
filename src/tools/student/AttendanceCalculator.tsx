@@ -2,13 +2,25 @@ import React, { useState } from 'react';
 import { ToolLayout } from '../../components/layout/ToolLayout';
 import { getToolById } from '../../registry/tools';
 import { CheckCircle, AlertTriangle, Check, Copy } from 'lucide-react';
+import { useToast } from '../../context/ToastContext';
+import { InlineAlert } from '../../components/ui/Feedback';
 
 export const AttendanceCalculator: React.FC = () => {
   const tool = getToolById('attendance-calculator')!;
+  const { showToast } = useToast();
   const [totalClasses, setTotalClasses] = useState<number>(60);
   const [attendedClasses, setAttendedClasses] = useState<number>(45);
   const [targetPercentage, setTargetPercentage] = useState<number>(75);
   const [copied, setCopied] = useState(false);
+
+  const attendanceError =
+    totalClasses <= 0
+      ? 'Total classes held must be at least 1.'
+      : attendedClasses > totalClasses
+      ? 'Attended classes cannot exceed total classes held.'
+      : targetPercentage <= 0 || targetPercentage >= 100
+      ? 'Target percentage must be between 1% and 99%.'
+      : null;
 
   const attended = Math.min(attendedClasses, totalClasses);
   const currentPercentage = totalClasses > 0 ? (attended / totalClasses) * 100 : 0;
@@ -39,6 +51,7 @@ export const AttendanceCalculator: React.FC = () => {
     const text = `Total Classes: ${totalClasses}\nAttended: ${attended}\nCurrent Attendance: ${currentPercentage.toFixed(1)}%\nTarget: ${targetPercentage}%\nResult: ${statusText}`;
     navigator.clipboard.writeText(text);
     setCopied(true);
+    showToast('Attendance report copied to clipboard', 'success');
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -59,6 +72,7 @@ export const AttendanceCalculator: React.FC = () => {
           <h2 className="text-base font-bold text-[#172B3A] dark:text-[#F2F4F7] pb-3 border-b border-[#E9E7DF] dark:border-[#273541]">
             Attendance Log
           </h2>
+          {attendanceError && <InlineAlert type="warning" message={attendanceError} />}
 
           <div>
             <label className="block text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] mb-2">

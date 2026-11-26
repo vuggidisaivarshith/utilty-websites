@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --motion-fast: 100ms;
+  --motion-standard: 150ms;
+  --motion-medium: 200ms;
+  --motion-toast: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
 @layer base {
   body {
     background-color: #F7F6F2;
@@ -24,6 +32,48 @@
   /* Tabular numbers for financial and computational results */
   .tabular-nums, input[type="number"], .font-mono {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .motion-standard {
+    transition-duration: var(--motion-standard);
+    transition-timing-function: var(--ease-standard);
+  }
+  .motion-medium {
+    transition-duration: var(--motion-medium);
+    transition-timing-function: var(--ease-standard);
+  }
+  .press-scale:active:not(:disabled) {
+    transform: scale(0.98);
+    transition-duration: var(--motion-fast);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideIn var(--motion-toast) var(--ease-standard) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .press-scale:active:not(:disabled) {
+    transform: none !important;
   }
 }
 
