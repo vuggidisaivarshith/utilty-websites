@@ -5,6 +5,7 @@ interface SEOHeadProps {
   description: string;
   canonicalPath?: string;
   type?: 'website' | 'article';
+  noindex?: boolean;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -13,6 +14,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   description,
   canonicalPath = '',
   type = 'website',
+  noindex = false,
   jsonLd
 }) => {
   useEffect(() => {
@@ -29,9 +31,18 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     }
     metaDesc.setAttribute('content', description);
 
+    // Robots meta (index vs noindex)
+    let metaRobots = document.querySelector('meta[name="robots"]');
+    if (!metaRobots) {
+      metaRobots = document.createElement('meta');
+      metaRobots.setAttribute('name', 'robots');
+      document.head.appendChild(metaRobots);
+    }
+    metaRobots.setAttribute('content', noindex ? 'noindex, nofollow' : 'index, follow');
+
     // Set canonical link
-    const baseUrl = 'https://alltoolshub.com';
-    const canonicalUrl = `${baseUrl}${canonicalPath}`;
+    const baseUrl = (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://alltoolshub.com';
+    const canonicalUrl = `${baseUrl.replace(/\/$/, '')}${canonicalPath}`;
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -70,7 +81,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     } else if (scriptTag) {
       scriptTag.remove();
     }
-  }, [title, description, canonicalPath, type, jsonLd]);
+  }, [title, description, canonicalPath, type, noindex, jsonLd]);
 
   return null;
 };

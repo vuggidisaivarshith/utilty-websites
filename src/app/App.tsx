@@ -8,6 +8,9 @@ import { SearchModal } from '../components/search/SearchModal';
 import { HomePage } from '../pages/HomePage';
 import { CategoryPage } from '../pages/CategoryPage';
 import { ToolDispatcherPage } from '../pages/ToolDispatcherPage';
+import { ToolsDirectoryPage } from '../pages/ToolsDirectoryPage';
+import { GuidesIndexPage, GuideDetailPage } from '../pages/GuidesPage';
+import { NotFoundPage } from '../pages/NotFoundPage';
 import { 
   AboutPage, 
   PrivacyPolicyPage, 
@@ -32,6 +35,11 @@ export const App: React.FC = () => {
                 {/* Home */}
                 <Route path="/" element={<HomePage onOpenSearch={() => setSearchOpen(true)} />} />
 
+                {/* Complete Directory & Educational Guides */}
+                <Route path="/tools" element={<ToolsDirectoryPage />} />
+                <Route path="/guides" element={<GuidesIndexPage />} />
+                <Route path="/guides/:slug" element={<GuideDetailPage />} />
+
                 {/* Legal & Static Information */}
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
@@ -45,6 +53,9 @@ export const App: React.FC = () => {
 
                 {/* Category Hubs: /calculators, /students, etc. */}
                 <Route path="/:categoryId" element={<CategoryPage />} />
+
+                {/* Catch-all 404 */}
+                <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </main>
 

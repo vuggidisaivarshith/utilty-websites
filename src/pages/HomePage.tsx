@@ -7,7 +7,7 @@ import {
   Heart,
   ChevronRight
 } from 'lucide-react';
-import { ALL_TOOLS, getToolsByCategory, getPopularTools } from '../registry/tools';
+import { PUBLISHED_TOOLS, getToolsByCategory, getPopularTools } from '../registry/tools';
 import { ToolCard } from '../components/common/ToolCard';
 import { SEOHead } from '../components/common/SEOHead';
 import { AdSlot } from '../components/common/AdSlot';
@@ -27,11 +27,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenSearch }) => {
   const socialTools = getToolsByCategory('social-media').slice(0, 4);
   const textTools = getToolsByCategory('text-tools').slice(0, 4);
 
-  const favoriteToolsList = ALL_TOOLS.filter((t) => favorites.includes(t.id));
-  const recentToolsList = ALL_TOOLS.filter((t) => recentTools.includes(t.id));
+  const favoriteToolsList = PUBLISHED_TOOLS.filter((t) => favorites.includes(t.id));
+  const recentToolsList = PUBLISHED_TOOLS.filter((t) => recentTools.includes(t.id));
 
   // Recently added / updated tools
-  const recentlyAdded = ALL_TOOLS.slice(-4);
+  const recentlyAdded = PUBLISHED_TOOLS.slice(-4);
 
   return (
     <>

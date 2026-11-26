@@ -6,6 +6,7 @@ import { Breadcrumbs } from '../components/common/Breadcrumbs';
 import { DynamicIcon } from '../components/common/DynamicIcon';
 import { SEOHead } from '../components/common/SEOHead';
 import { AdSlot } from '../components/common/AdSlot';
+import { NotFoundPage } from './NotFoundPage';
 import { Search } from 'lucide-react';
 
 export const CategoryPage: React.FC = () => {
@@ -17,15 +18,7 @@ export const CategoryPage: React.FC = () => {
   const allCategoryTools = categoryId ? getToolsByCategory(categoryId) : [];
 
   if (!currentCategory) {
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-[#172B3A] dark:text-[#F2F4F7]">Department Not Found</h1>
-        <p className="mt-2 text-sm text-[#52616B] dark:text-[#94A3B8]">The requested department does not exist.</p>
-        <Link to="/" className="mt-4 inline-block px-4 py-2 bg-[#347568] text-white rounded-lg text-sm font-semibold">
-          Return to Homepage
-        </Link>
-      </div>
-    );
+    return <NotFoundPage />;
   }
 
   const filteredTools = allCategoryTools.filter((tool) => {

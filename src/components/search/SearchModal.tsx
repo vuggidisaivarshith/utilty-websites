@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Search, X, Heart, Clock, ArrowRight, CornerDownLeft } from 'lucide-react';
-import { ALL_TOOLS, CATEGORIES } from '../../registry/tools';
+import { PUBLISHED_TOOLS, CATEGORIES } from '../../registry/tools';
 import { DynamicIcon } from '../common/DynamicIcon';
 import { useFavorites } from '../../context/FavoritesContext';
 import type { ToolItem } from '../../types/tool';
@@ -34,7 +34,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   if (!isOpen) return null;
 
   // Filter tools based on active tab, search query, and category
-  const filteredTools = ALL_TOOLS.filter((tool) => {
+  const filteredTools = PUBLISHED_TOOLS.filter((tool) => {
     // Tab filter
     if (activeTab === 'favorites' && !favorites.includes(tool.id)) return false;
     if (activeTab === 'recent' && !recentTools.includes(tool.id)) return false;
@@ -109,7 +109,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                   : 'text-[#52616B] dark:text-[#94A3B8] hover:text-[#172B3A]'
               }`}
             >
-              All ({ALL_TOOLS.length})
+              All ({PUBLISHED_TOOLS.length})
             </button>
             <button
               onClick={() => setActiveTab('favorites')}

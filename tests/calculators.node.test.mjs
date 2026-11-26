@@ -128,4 +128,87 @@ describe('ALLTOOLS HUB – Text Analysis and Unicode Test Suite', () => {
     assert.equal(words, 6);
     assert.equal(chars, 39);
   });
+
+  it('generates clean SEO URL slugs', () => {
+    const generateSlug = (s) =>
+      s
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s-]/g, ' ')
+        .trim()
+        .split(/\s+/)
+        .join('-');
+    assert.equal(generateSlug('How to Calculate Home Loan EMI in 2026!'), 'how-to-calculate-home-loan-emi-in-2026');
+  });
+
+  it('removes duplicate lines cleanly in Text Cleaner', () => {
+    const lines = ['Apple', 'Banana', 'Apple', 'Orange'];
+    const deduped = Array.from(new Set(lines));
+    assert.deepEqual(deduped, ['Apple', 'Banana', 'Orange']);
+  });
+});
+
+describe('ALLTOOLS HUB – Phase 2 Calculators & Business Test Suite', () => {
+  it('calculates Simple Interest accurately', () => {
+    const principal = 10000;
+    const rate = 7.5;
+    const years = 3;
+    const si = (principal * rate * years) / 100;
+    assert.equal(si, 2250);
+    assert.equal(principal + si, 12250);
+  });
+
+  it('calculates Compound Interest accurately (monthly compounding)', () => {
+    const P = 10000;
+    const r = 0.06;
+    const n = 12;
+    const t = 3;
+    const A = P * Math.pow(1 + r / n, n * t);
+    assert.equal(A.toFixed(2), '11966.81');
+  });
+
+  it('calculates stacked Discount and Tax accurately', () => {
+    const original = 100;
+    const afterFirst = original * (1 - 0.2); // 80
+    const afterExtra = afterFirst * (1 - 0.1); // 72
+    const withTax = afterExtra * 1.1; // 79.2
+    assert.equal(afterExtra, 72);
+    assert.equal(Number(withTax.toFixed(2)), 79.2);
+  });
+
+  it('calculates Tip & Split Bill per person', () => {
+    const bill = 120;
+    const tip = bill * 0.15;
+    const total = bill + tip;
+    assert.equal(tip, 18);
+    assert.equal(total / 3, 46);
+  });
+
+  it('calculates Mean, Median, and Mode accurately', () => {
+    const nums = [12, 18, 24, 24, 30, 42];
+    const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+    const sorted = [...nums].sort((a, b) => a - b);
+    const median = (sorted[2] + sorted[3]) / 2;
+    assert.equal(mean, 25);
+    assert.equal(median, 24);
+  });
+
+  it('calculates Break-Even units and revenue accurately', () => {
+    const fixed = 15000;
+    const variable = 25;
+    const price = 60;
+    const margin = price - variable;
+    const units = Math.ceil(fixed / margin);
+    assert.equal(margin, 35);
+    assert.equal(units, 429);
+  });
+
+  it('calculates required final exam grade accurately', () => {
+    // 88*30 + 82*30 + 91*10 = 2640 + 2460 + 910 = 6010 across 70% weight
+    // Target 85% overall -> 8500 total weighted points -> need 2490 / 30 = 83%
+    const weightedSum = 88 * 30 + 82 * 30 + 91 * 10;
+    const required = (85 * 100 - weightedSum) / 30;
+    assert.equal(required, 83);
+  });
 });

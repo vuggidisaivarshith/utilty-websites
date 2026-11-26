@@ -38,10 +38,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
 
   const navLinks = [
     { name: 'Calculators', path: '/calculators' },
-    { name: 'Student Tools', path: '/students' },
-    { name: 'Business Tools', path: '/business' },
-    { name: 'Social Media', path: '/social-media' },
-    { name: 'Text Tools', path: '/text-tools' },
+    { name: 'Students', path: '/students' },
+    { name: 'Business', path: '/business' },
+    { name: 'Images', path: '/social-media' },
+    { name: 'Text & Dev', path: '/text-tools' },
+    { name: 'All Tools', path: '/tools' },
+    { name: 'Guides', path: '/guides' },
   ];
 
   const isActive = (path: string) => {

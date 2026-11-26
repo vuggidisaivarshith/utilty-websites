@@ -42,6 +42,16 @@ export const Footer: React.FC = () => {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/tools" className="hover:text-[#347568] dark:hover:text-[#479585] font-semibold transition-colors">
+                  All Tools Directory (A–Z)
+                </Link>
+              </li>
+              <li>
+                <Link to="/guides" className="hover:text-[#347568] dark:hover:text-[#479585] font-semibold transition-colors">
+                  Practical Guides
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -61,7 +61,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['emi', 'loan', 'installment', 'home loan', 'car loan', 'amortization', 'interest'],
     path: '/calculators/emi-calculator',
     iconName: 'Calculator',
-    status: 'published',
+    status: 'planned',
     featured: true,
     popular: true,
     formula: 'E = P × r × (1 + r)^n / ((1 + r)^n - 1)',
@@ -202,7 +202,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['roi', 'return on investment', 'yield', 'capital gains'],
     path: '/calculators/investment-return-calculator',
     iconName: 'DollarSign',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'cagr-calculator',
@@ -213,7 +213,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['cagr', 'annualized growth', 'investment growth rate'],
     path: '/calculators/cagr-calculator',
     iconName: 'TrendingUp',
-    status: 'published',
+    status: 'planned',
     formula: 'CAGR = (End Value / Begin Value)^(1 / Years) - 1'
   },
   {
@@ -225,7 +225,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['fd', 'fixed deposit', 'term deposit', 'bank savings'],
     path: '/calculators/fd-calculator',
     iconName: 'Lock',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'rd-calculator',
@@ -236,7 +236,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['rd', 'recurring deposit', 'monthly saving', 'bank deposit'],
     path: '/calculators/rd-calculator',
     iconName: 'Clock',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'ppf-calculator',
@@ -247,7 +247,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['ppf', 'provident fund', 'long term tax saving', 'government scheme'],
     path: '/calculators/ppf-calculator',
     iconName: 'ShieldCheck',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'epf-calculator',
@@ -258,7 +258,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['epf', 'employee provident fund', 'pf balance', 'retirement corpus'],
     path: '/calculators/epf-calculator',
     iconName: 'Building',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'retirement-calculator',
@@ -269,7 +269,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['retirement', 'nest egg', 'fire', 'financial freedom', 'pension'],
     path: '/calculators/retirement-calculator',
     iconName: 'Sunset',
-    status: 'published',
+    status: 'planned',
     popular: true
   },
   {
@@ -281,7 +281,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['pension', 'annuity', 'monthly income', 'post retirement'],
     path: '/calculators/pension-calculator',
     iconName: 'Award',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'savings-calculator',
@@ -292,7 +292,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['savings goal', 'target savings', 'emergency fund', 'budget plan'],
     path: '/calculators/savings-calculator',
     iconName: 'PiggyBank',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'salary-calculator',
@@ -348,7 +348,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['tax', 'income tax', 'tax brackets', 'tax liability', 'deductions'],
     path: '/calculators/income-tax-estimator',
     iconName: 'FileCheck',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'gst-calculator',
@@ -409,7 +409,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['profit', 'loss', 'selling price', 'cost price', 'pnl'],
     path: '/calculators/profit-and-loss-calculator',
     iconName: 'TrendingUp',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'profit-margin-calculator',
@@ -453,7 +453,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['commission', 'sales incentive', 'brokerage fee', 'bonus payout'],
     path: '/calculators/commission-calculator',
     iconName: 'Award',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'inflation-calculator',
@@ -464,7 +464,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['inflation', 'purchasing power', 'cpi', 'real value of money'],
     path: '/calculators/inflation-calculator',
     iconName: 'TrendingDown',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'interest-rate-calculator',
@@ -475,7 +475,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['interest rate', 'ear', 'apr', 'apy', 'effective rate'],
     path: '/calculators/interest-rate-calculator',
     iconName: 'Percent',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'loan-payoff-calculator',
@@ -486,7 +486,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['loan payoff', 'debt free', 'extra payment', 'debt snowball'],
     path: '/calculators/loan-payoff-calculator',
     iconName: 'CheckCircle',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'down-payment-calculator',
@@ -497,7 +497,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['down payment', 'deposit', 'upfront payment', 'equity'],
     path: '/calculators/down-payment-calculator',
     iconName: 'DollarSign',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'credit-card-interest-calculator',
@@ -508,7 +508,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['credit card', 'debt payoff', 'apr', 'credit balance', 'minimum payment'],
     path: '/calculators/credit-card-interest-calculator',
     iconName: 'CreditCard',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'budget-calculator',
@@ -519,7 +519,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['budget', '50 30 20', 'personal finance', 'spending plan', 'savings'],
     path: '/calculators/budget-calculator',
     iconName: 'PieChart',
-    status: 'published',
+    status: 'planned',
     popular: true
   },
 
@@ -610,7 +610,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['weighted average', 'weighted mean', 'credits', 'gpa weight'],
     path: '/calculators/weighted-average-calculator',
     iconName: 'Scale',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'ratio-calculator',
@@ -621,7 +621,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['ratio', 'proportion', 'scaling', 'aspect ratio math'],
     path: '/calculators/ratio-calculator',
     iconName: 'Divide',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'fraction-calculator',
@@ -632,7 +632,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['fraction', 'numerator', 'denominator', 'mixed numbers', 'simplify fraction'],
     path: '/calculators/fraction-calculator',
     iconName: 'Divide',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'decimal-calculator',
@@ -643,7 +643,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['decimal to fraction', 'convert decimal', 'rational number'],
     path: '/calculators/decimal-calculator',
     iconName: 'Hash',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'square-root-calculator',
@@ -654,7 +654,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['square root', 'cube root', 'radical', 'exponent', 'power'],
     path: '/calculators/square-root-calculator',
     iconName: 'Zap',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'lcm-hcf-calculator',
@@ -665,7 +665,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['lcm', 'hcf', 'gcd', 'least common multiple', 'greatest common divisor'],
     path: '/calculators/lcm-hcf-calculator',
     iconName: 'Shuffle',
-    status: 'published',
+    status: 'planned',
     popular: true
   },
   {
@@ -677,7 +677,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['prime', 'prime number', 'prime factor', 'factorization', 'composite'],
     path: '/calculators/prime-number-checker',
     iconName: 'CheckCircle2',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'random-number-generator',
@@ -688,7 +688,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['random number', 'rng', 'dice roll', 'random integer', 'picker'],
     path: '/calculators/random-number-generator',
     iconName: 'Dices',
-    status: 'published',
+    status: 'planned',
     popular: true
   },
   {
@@ -741,7 +741,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['time duration', 'hours calculator', 'time difference', 'add time'],
     path: '/calculators/time-duration-calculator',
     iconName: 'Clock',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'tip-calculator',
@@ -775,7 +775,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['electricity bill', 'power consumption', 'kwh', 'energy cost', 'wattage'],
     path: '/calculators/electricity-bill-calculator',
     iconName: 'Zap',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'bmi-calculator',
@@ -803,7 +803,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['bmr', 'tdee', 'calorie calculator', 'daily calories', 'metabolism'],
     path: '/calculators/calorie-bmr-calculator',
     iconName: 'Flame',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'water-intake-calculator',
@@ -814,7 +814,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['water intake', 'hydration', 'glasses of water', 'daily fluid'],
     path: '/calculators/water-intake-calculator',
     iconName: 'Droplet',
-    status: 'published'
+    status: 'planned'
   },
 
   // ==========================================
@@ -842,7 +842,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['binary', 'decimal', 'hexadecimal', 'octal', 'base converter', 'radix'],
     path: '/calculators/number-system-converter',
     iconName: 'Binary',
-    status: 'published',
+    status: 'planned',
     popular: true
   },
   {
@@ -854,7 +854,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['roman numeral', 'roman numbers', 'arabic numerals', 'converter'],
     path: '/calculators/roman-numeral-converter',
     iconName: 'Type',
-    status: 'published'
+    status: 'planned'
   },
 
   // ==========================================
@@ -923,7 +923,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['study timetable', 'study schedule', 'study planner', 'exam timetable', 'revision plan'],
     path: '/students/study-timetable-generator',
     iconName: 'Calendar',
-    status: 'published',
+    status: 'planned',
     featured: true,
     popular: true
   },
@@ -1077,7 +1077,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['aspect ratio', '16 9 ratio', 'image resolution', 'screen dimension'],
     path: '/social-media/aspect-ratio-calculator',
     iconName: 'Ratio',
-    status: 'published'
+    status: 'planned'
   },
   {
     id: 'image-color-picker',
@@ -1088,7 +1088,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['color picker', 'eyedropper', 'palette extractor', 'hex code from image', 'rgb color'],
     path: '/social-media/image-color-picker',
     iconName: 'Pipette',
-    status: 'published'
+    status: 'planned'
   },
 
   // ==========================================
@@ -1201,7 +1201,7 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['lorem ipsum', 'dummy text', 'placeholder text', 'text generator', 'filler text'],
     path: '/text-tools/lorem-ipsum-generator',
     iconName: 'FileText',
-    status: 'published',
+    status: 'planned',
     popular: true
   },
   {
@@ -1217,23 +1217,26 @@ export const ALL_TOOLS: ToolItem[] = [
   }
 ];
 
+export const PUBLISHED_TOOLS: ToolItem[] = ALL_TOOLS.filter(t => t.status === 'published');
+
 export const getToolById = (id: string): ToolItem | undefined => {
   return ALL_TOOLS.find(t => t.id === id);
 };
 
 export const getToolsByCategory = (category: string): ToolItem[] => {
-  return ALL_TOOLS.filter(t => t.category === category);
+  return PUBLISHED_TOOLS.filter(t => t.category === category);
 };
 
 export const getFeaturedTools = (): ToolItem[] => {
-  return ALL_TOOLS.filter(t => t.featured);
+  return PUBLISHED_TOOLS.filter(t => t.featured);
 };
 
 export const getPopularTools = (): ToolItem[] => {
-  return ALL_TOOLS.filter(t => t.popular);
+  return PUBLISHED_TOOLS.filter(t => t.popular);
 };
 
 export const getRelatedTools = (currentTool: ToolItem, limit = 4): ToolItem[] => {
-  return ALL_TOOLS.filter(t => t.id !== currentTool.id && (t.subcategory === currentTool.subcategory || t.category === currentTool.category))
-    .slice(0, limit);
+  return PUBLISHED_TOOLS.filter(
+    t => t.id !== currentTool.id && (t.subcategory === currentTool.subcategory || t.category === currentTool.category)
+  ).slice(0, limit);
 };
