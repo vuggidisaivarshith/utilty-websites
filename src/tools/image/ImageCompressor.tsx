@@ -116,11 +116,11 @@ export const ImageCompressor: React.FC = () => {
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Controls */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-subtle space-y-6">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Compression Settings</h2>
-            <span className="flex items-center text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-              <Shield className="w-3.5 h-3.5 mr-1" /> 100% Private
+        <div className="lg:col-span-5 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 sm:p-8 shadow-subtle space-y-6">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E9E7DF] dark:border-[#273541]">
+            <h2 className="text-base font-bold text-[#172B3A] dark:text-[#F2F4F7]">Compression Settings</h2>
+            <span className="flex items-center text-xs text-[#34704F] font-medium">
+              <Shield className="w-3.5 h-3.5 mr-1" /> 100% Private (Local)
             </span>
           </div>
 
@@ -135,27 +135,27 @@ export const ImageCompressor: React.FC = () => {
             />
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="w-full py-6 rounded-2xl border-2 border-dashed border-rose-300 dark:border-rose-900/60 hover:bg-rose-50/50 dark:hover:bg-rose-950/20 text-rose-600 dark:text-rose-400 font-semibold text-sm flex flex-col items-center justify-center space-y-2 transition-colors"
+              className="w-full py-6 rounded-xl border-2 border-dashed border-[#E9E7DF] dark:border-[#273541] hover:border-[#347568] hover:bg-[#F7F6F2] dark:hover:bg-[#121A21] text-[#347568] font-semibold text-sm flex flex-col items-center justify-center space-y-2 transition-colors min-h-[44px]"
             >
               <Upload className="w-6 h-6" />
-              <span>{originalFile ? 'Change Image' : 'Select Image to Compress'}</span>
-              <span className="text-[11px] text-slate-400 font-normal">Browser-side compression only</span>
+              <span>{originalFile ? 'Change Selected Image' : 'Select Image to Compress'}</span>
+              <span className="text-[11px] text-[#52616B] dark:text-[#94A3B8] font-normal">Processed directly in your browser</span>
             </button>
           </div>
 
           {/* Target Format */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-              Output Format
+            <label className="block text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] mb-2">
+              Target Output Format
             </label>
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => handleFormatChange('image/webp')}
-                className={`py-2 rounded-xl text-xs font-bold border transition-all ${
+                className={`py-2 rounded-lg text-xs font-bold border transition-all ${
                   targetFormat === 'image/webp'
-                    ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-600 ring-2 ring-rose-500/20'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                    ? 'border-[#347568] bg-[#347568]/10 text-[#347568] ring-1 ring-[#347568]'
+                    : 'border-[#E9E7DF] dark:border-[#273541] text-[#52616B] dark:text-[#94A3B8]'
                 }`}
               >
                 WebP (Recommended)
@@ -163,10 +163,10 @@ export const ImageCompressor: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleFormatChange('image/jpeg')}
-                className={`py-2 rounded-xl text-xs font-bold border transition-all ${
+                className={`py-2 rounded-lg text-xs font-bold border transition-all ${
                   targetFormat === 'image/jpeg'
-                    ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-600 ring-2 ring-rose-500/20'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                    ? 'border-[#347568] bg-[#347568]/10 text-[#347568] ring-1 ring-[#347568]'
+                    : 'border-[#E9E7DF] dark:border-[#273541] text-[#52616B] dark:text-[#94A3B8]'
                 }`}
               >
                 JPG / JPEG
@@ -174,10 +174,10 @@ export const ImageCompressor: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleFormatChange('image/png')}
-                className={`py-2 rounded-xl text-xs font-bold border transition-all ${
+                className={`py-2 rounded-lg text-xs font-bold border transition-all ${
                   targetFormat === 'image/png'
-                    ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-600 ring-2 ring-rose-500/20'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+                    ? 'border-[#347568] bg-[#347568]/10 text-[#347568] ring-1 ring-[#347568]'
+                    : 'border-[#E9E7DF] dark:border-[#273541] text-[#52616B] dark:text-[#94A3B8]'
                 }`}
               >
                 PNG
@@ -188,10 +188,10 @@ export const ImageCompressor: React.FC = () => {
           {/* Quality Slider */}
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+              <label className="text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7]">
                 Quality: {quality}%
               </label>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-[#52616B] dark:text-[#94A3B8]">
                 {quality > 85 ? 'High Quality' : quality > 60 ? 'Balanced' : 'High Compression'}
               </span>
             </div>
@@ -202,9 +202,9 @@ export const ImageCompressor: React.FC = () => {
               step="5"
               value={quality}
               onChange={(e) => handleQualityChange(Number(e.target.value))}
-              className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-600"
+              className="w-full h-2 bg-[#E9E7DF] dark:bg-[#273541] rounded appearance-none cursor-pointer accent-[#347568]"
             />
-            <div className="flex justify-between text-[11px] text-slate-400 mt-1">
+            <div className="flex justify-between text-[11px] text-[#52616B] dark:text-[#94A3B8] mt-1 tabular-nums">
               <span>Small Size</span>
               <span>80% (Recommended)</span>
               <span>Original</span>
@@ -213,14 +213,14 @@ export const ImageCompressor: React.FC = () => {
         </div>
 
         {/* Preview & Savings Panel */}
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-subtle flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 sm:p-8 shadow-subtle flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E9E7DF] dark:border-[#273541]">
+              <h3 className="text-base font-bold text-[#172B3A] dark:text-[#F2F4F7]">
                 Compression Preview
               </h3>
               {originalSize > 0 && (
-                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 border border-emerald-200 dark:border-emerald-800">
+                <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-[#34704F]/10 text-[#34704F] border border-[#34704F]/30 tabular-nums">
                   Save ~{savingsPercent.toFixed(0)}%
                 </span>
               )}
@@ -229,16 +229,16 @@ export const ImageCompressor: React.FC = () => {
             {/* Size comparison cards */}
             {originalSize > 0 && (
               <div className="grid grid-cols-2 gap-4 my-6">
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 text-center">
-                  <span className="text-xs text-slate-400 font-medium">Original Size</span>
-                  <div className="text-xl font-bold text-slate-700 dark:text-slate-300 mt-1">
+                <div className="p-4 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-center">
+                  <span className="text-xs text-[#52616B] dark:text-[#94A3B8] font-medium">Original Size</span>
+                  <div className="text-xl font-bold text-[#172B3A] dark:text-[#F2F4F7] tabular-nums mt-1">
                     {formatKB(originalSize)}
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-center">
-                  <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold">Optimized Size</span>
-                  <div className="text-xl font-black text-emerald-700 dark:text-emerald-300 mt-1">
+                <div className="p-4 rounded-lg bg-[#34704F]/10 border border-[#34704F]/30 text-center">
+                  <span className="text-xs text-[#34704F] font-bold">Optimized Size</span>
+                  <div className="text-xl font-bold text-[#34704F] tabular-nums mt-1">
                     {formatKB(compressedSize)}
                   </div>
                 </div>
@@ -246,31 +246,31 @@ export const ImageCompressor: React.FC = () => {
             )}
 
             {/* Image Preview Box */}
-            <div className="min-h-[220px] max-h-[360px] bg-slate-100 dark:bg-slate-950 rounded-2xl p-4 overflow-hidden border border-slate-200 dark:border-slate-800 flex items-center justify-center">
+            <div className="min-h-[220px] max-h-[360px] bg-[#F7F6F2] dark:bg-[#121A21] rounded-lg p-4 overflow-hidden border border-[#E9E7DF] dark:border-[#273541] flex items-center justify-center">
               {compressedUrl ? (
                 <img
                   src={compressedUrl}
                   alt="Optimized preview"
-                  className="max-h-[320px] max-w-full object-contain rounded-lg shadow-sm"
+                  className="max-h-[320px] max-w-full object-contain rounded shadow-xs"
                 />
               ) : (
-                <div className="text-center p-8 text-slate-400">
-                  <ImageIcon className="w-10 h-10 mx-auto mb-2 text-slate-300 dark:text-slate-700" />
-                  <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">No Image Uploaded</p>
-                  <p className="text-xs text-slate-400 mt-1">Select an image to view instant compression</p>
+                <div className="text-center p-8 text-[#52616B]">
+                  <ImageIcon className="w-10 h-10 mx-auto mb-2 text-[#52616B]/40" />
+                  <p className="text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7]">No Image Uploaded</p>
+                  <p className="text-xs text-[#52616B] dark:text-[#94A3B8] mt-1">Select an image to view instant compression</p>
                 </div>
               )}
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span className="text-xs text-slate-400">
-              Processed directly in your browser with Canvas API
+          <div className="mt-6 pt-4 border-t border-[#E9E7DF] dark:border-[#273541] flex items-center justify-between">
+            <span className="text-xs text-[#52616B] dark:text-[#94A3B8]">
+              Processed locally with HTML5 Canvas API
             </span>
             <button
               onClick={handleDownload}
               disabled={!compressedUrl}
-              className="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center space-x-2 shadow-md shadow-rose-500/20 transition-all"
+              className="px-6 py-2.5 rounded-lg bg-[#347568] hover:bg-[#295C52] disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center space-x-2 transition-colors min-h-[44px]"
             >
               <Download className="w-4 h-4" />
               <span>Download Compressed</span>

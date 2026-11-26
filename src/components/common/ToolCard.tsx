@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Star, Flame } from 'lucide-react';
-import { ToolItem } from '../../types/tool';
+import { Heart } from 'lucide-react';
+import type { ToolItem } from '../../types/tool';
 import { DynamicIcon } from './DynamicIcon';
 import { useFavorites } from '../../context/FavoritesContext';
 
@@ -13,76 +13,54 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
   const { isFavorite, toggleFavorite } = useFavorites();
   const favorite = isFavorite(tool.id);
 
-  const getAccentStyles = (category: string) => {
-    switch (category) {
-      case 'calculators':
-        return 'text-blue-600 bg-blue-50 dark:bg-blue-950/50 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white';
-      case 'students':
-        return 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 dark:text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white';
-      case 'business':
-        return 'text-indigo-600 bg-indigo-50 dark:bg-indigo-950/50 dark:text-indigo-400 group-hover:bg-indigo-600 group-hover:text-white';
-      case 'social-media':
-        return 'text-rose-600 bg-rose-50 dark:bg-rose-950/50 dark:text-rose-400 group-hover:bg-rose-600 group-hover:text-white';
-      case 'text-tools':
-        return 'text-amber-600 bg-amber-50 dark:bg-amber-950/50 dark:text-amber-400 group-hover:bg-amber-600 group-hover:text-white';
-      default:
-        return 'text-blue-600 bg-blue-50 dark:bg-blue-950/50 dark:text-blue-400 group-hover:bg-blue-600 group-hover:text-white';
-    }
-  };
-
   return (
-    <div className="group relative bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-subtle hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700">
+    <div className="group relative bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-5 shadow-subtle hover:shadow-card-hover transition-all duration-150 flex flex-col justify-between hover:border-[#347568] dark:hover:border-[#479585]">
       <div>
         <div className="flex items-start justify-between mb-3">
-          <div className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors duration-200 ${getAccentStyles(tool.category)}`}>
+          {/* Subtle uniform icon badge - no random neon/bright colors */}
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#EBF2F0] dark:bg-[#182E29] text-[#347568] dark:text-[#479585] transition-colors">
             <DynamicIcon name={tool.iconName} className="w-5 h-5" />
           </div>
 
-          <div className="flex items-center space-x-1.5">
+          <div className="flex items-center space-x-2">
             {tool.popular && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60">
-                <Flame className="w-3 h-3 mr-1" />
+              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium bg-[#F7F6F2] dark:bg-[#121A21] text-[#52616B] dark:text-[#94A3B8] border border-[#E9E7DF] dark:border-[#273541]">
                 Popular
               </span>
             )}
-            {tool.featured && !tool.popular && (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800/60">
-                <Star className="w-3 h-3 mr-1" />
-                Featured
-              </span>
-            )}
+            {/* 44px min touch target button */}
             <button
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
                 toggleFavorite(tool.id);
               }}
-              title={favorite ? 'Remove from favorites' : 'Add to favorites'}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label="Toggle Favorite"
+              title={favorite ? 'Remove from saved tools' : 'Save to favorites'}
+              className="w-9 h-9 flex items-center justify-center rounded-lg text-[#52616B] hover:text-[#A53D3D] hover:bg-[#F7F6F2] dark:hover:bg-[#121A21] transition-colors focus-visible:ring-2 focus-visible:ring-[#347568]"
+              aria-label={favorite ? `Remove ${tool.name} from saved tools` : `Save ${tool.name} to favorites`}
             >
-              <Heart className={`w-4 h-4 ${favorite ? 'fill-rose-500 text-rose-500' : ''}`} />
+              <Heart className={`w-4 h-4 ${favorite ? 'fill-[#A53D3D] text-[#A53D3D]' : 'text-slate-400'}`} />
             </button>
           </div>
         </div>
 
-        <Link to={tool.path} className="block">
-          <h3 className="font-semibold text-slate-900 dark:text-white text-base group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex items-center">
+        <Link to={tool.path} className="block group-hover:text-[#347568] dark:group-hover:text-[#479585] transition-colors">
+          <h3 className="font-semibold text-[#172B3A] dark:text-[#F2F4F7] text-[15px] leading-snug">
             {tool.name}
           </h3>
-          <p className="mt-1.5 text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+          <p className="mt-1.5 text-xs text-[#52616B] dark:text-[#94A3B8] line-clamp-2 leading-relaxed">
             {tool.description}
           </p>
         </Link>
       </div>
 
-      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
-        <span className="font-medium text-slate-500 dark:text-slate-400 text-[11px]">
+      <div className="mt-4 pt-3 border-t border-[#E9E7DF] dark:border-[#273541] flex items-center justify-between text-xs">
+        <span className="font-medium text-[#52616B] dark:text-[#94A3B8] text-[11px]">
           {tool.subcategory}
         </span>
         <Link
           to={tool.path}
-          className="font-medium text-blue-600 dark:text-blue-400 text-xs hover:underline flex items-center"
+          className="font-semibold text-[#347568] dark:text-[#479585] text-xs hover:underline flex items-center"
         >
           Open Tool →
         </Link>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ToolLayout } from '../../components/layout/ToolLayout';
 import { getToolById } from '../../registry/tools';
-import { Copy, Check, Type } from 'lucide-react';
+import { Copy, Check } from 'lucide-react';
 
 export const CaseConverter: React.FC = () => {
   const tool = getToolById('case-converter')!;
@@ -83,50 +83,50 @@ export const CaseConverter: React.FC = () => {
     >
       <div className="space-y-6">
         {/* Transformation Action Buttons */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-subtle">
-          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
-            Case Conversions
+        <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-5 shadow-subtle">
+          <label className="block text-xs font-bold text-[#52616B] uppercase tracking-wider mb-2.5">
+            Available Case Formats
           </label>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2">
             <button
               onClick={toSentenceCase}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition-colors"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] hover:text-[#347568] transition-colors min-h-[36px]"
             >
               Sentence case
             </button>
             <button
               onClick={toTitleCase}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition-colors"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] hover:text-[#347568] transition-colors min-h-[36px]"
             >
               Title Case
             </button>
             <button
               onClick={toUppercase}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition-colors uppercase font-mono"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] hover:text-[#347568] transition-colors font-mono min-h-[36px]"
             >
               UPPERCASE
             </button>
             <button
               onClick={toLowercase}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition-colors lowercase font-mono"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] hover:text-[#347568] transition-colors font-mono min-h-[36px]"
             >
               lowercase
             </button>
             <button
               onClick={toCamelCase}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition-colors font-mono"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] hover:text-[#347568] transition-colors font-mono min-h-[36px]"
             >
               camelCase
             </button>
             <button
               onClick={toSnakeCase}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition-colors font-mono"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] hover:text-[#347568] transition-colors font-mono min-h-[36px]"
             >
               snake_case
             </button>
             <button
               onClick={toKebabCase}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-amber-500 hover:text-white transition-colors font-mono"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] hover:text-[#347568] transition-colors font-mono min-h-[36px]"
             >
               kebab-case
             </button>
@@ -134,22 +134,22 @@ export const CaseConverter: React.FC = () => {
         </div>
 
         {/* Text Area */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-subtle">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800 mb-4">
-            <span className="text-xs text-slate-400">
+        <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E9E7DF] dark:border-[#273541] mb-4">
+            <span className="text-xs text-[#52616B] tabular-nums">
               {text.length} characters · {text.trim() ? text.trim().split(/\s+/).length : 0} words
             </span>
             <div className="flex items-center space-x-2">
               <button
                 onClick={handleCopy}
-                className="px-4 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-white hover:bg-amber-600 transition-colors flex items-center space-x-1.5"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#347568] text-white hover:bg-[#295C52] transition-colors flex items-center space-x-1.5 min-h-[34px]"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied' : 'Copy Result'}</span>
               </button>
               <button
                 onClick={() => setText('')}
-                className="px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                className="px-3 py-1.5 rounded text-xs font-semibold text-[#A53D3D] hover:bg-[#F7F6F2] transition-colors min-h-[34px]"
               >
                 Clear
               </button>
@@ -160,7 +160,7 @@ export const CaseConverter: React.FC = () => {
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={10}
-            className="w-full bg-slate-50/70 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/80 rounded-2xl p-4 text-sm sm:text-base text-slate-900 dark:text-white leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-500"
+            className="w-full bg-[#F7F6F2]/70 dark:bg-[#121A21]/70 border border-[#E9E7DF] dark:border-[#273541] rounded-lg p-4 text-sm text-[#172B3A] dark:text-[#F2F4F7] leading-relaxed focus:outline-none focus:ring-1 focus:ring-[#347568]"
             placeholder="Type or paste text..."
           />
         </div>

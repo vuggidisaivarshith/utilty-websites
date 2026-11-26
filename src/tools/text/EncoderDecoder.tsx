@@ -73,15 +73,15 @@ export const EncoderDecoder: React.FC = () => {
     >
       <div className="space-y-6">
         {/* Mode Switcher */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-subtle flex items-center justify-between">
-          <div className="flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl text-xs sm:text-sm font-bold">
+        <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-4 sm:p-5 shadow-subtle flex flex-wrap items-center justify-between gap-3">
+          <div className="flex bg-[#F7F6F2] dark:bg-[#121A21] p-1 rounded-lg border border-[#E9E7DF] dark:border-[#273541] text-xs sm:text-sm font-semibold">
             <button
               onClick={() => {
                 setMode('url');
                 setError(null);
               }}
-              className={`px-4 py-2 rounded-xl transition-all ${
-                mode === 'url' ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400'
+              className={`px-4 py-2 rounded transition-all ${
+                mode === 'url' ? 'bg-[#347568] text-white shadow-xs' : 'text-[#52616B] dark:text-[#94A3B8]'
               }`}
             >
               URL Encoder / Decoder
@@ -91,8 +91,8 @@ export const EncoderDecoder: React.FC = () => {
                 setMode('base64');
                 setError(null);
               }}
-              className={`px-4 py-2 rounded-xl transition-all ${
-                mode === 'base64' ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400'
+              className={`px-4 py-2 rounded transition-all ${
+                mode === 'base64' ? 'bg-[#347568] text-white shadow-xs' : 'text-[#52616B] dark:text-[#94A3B8]'
               }`}
             >
               Base64 Encoder / Decoder
@@ -102,13 +102,13 @@ export const EncoderDecoder: React.FC = () => {
           <div className="flex items-center space-x-2">
             <button
               onClick={encode}
-              className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
+              className="px-5 py-2 rounded-lg bg-[#347568] hover:bg-[#295C52] text-white font-bold text-xs sm:text-sm transition-colors min-h-[44px]"
             >
               Encode
             </button>
             <button
               onClick={decode}
-              className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm shadow-sm transition-all"
+              className="px-5 py-2 rounded-lg bg-[#172B3A] dark:bg-[#273541] hover:bg-[#172B3A]/90 text-white font-bold text-xs sm:text-sm transition-colors min-h-[44px]"
             >
               Decode
             </button>
@@ -116,38 +116,38 @@ export const EncoderDecoder: React.FC = () => {
         </div>
 
         {error && (
-          <div className="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm">
+          <div className="p-3.5 rounded-lg bg-[#A53D3D]/10 border border-[#A53D3D]/30 text-[#A53D3D] text-xs sm:text-sm">
             {error}
           </div>
         )}
 
         {/* Input & Output Areas */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-subtle space-y-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
+          <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-5 shadow-subtle space-y-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#52616B] dark:text-[#94A3B8] block">
               Input String
             </span>
             <textarea
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
               rows={8}
-              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 text-xs sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] rounded-lg p-3.5 text-xs sm:text-sm font-mono text-[#172B3A] dark:text-[#F2F4F7] focus:outline-none focus:border-[#347568]"
               placeholder="Paste text to encode or decode..."
             />
           </div>
 
-          <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-subtle space-y-3 flex flex-col justify-between">
+          <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-5 shadow-subtle space-y-3 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#52616B] dark:text-[#94A3B8]">
                   Transformed Output
                 </span>
                 {outputText && (
                   <button
                     onClick={handleCopy}
-                    className="text-xs font-semibold text-blue-600 hover:underline flex items-center space-x-1"
+                    className="text-xs font-semibold text-[#347568] hover:underline flex items-center space-x-1"
                   >
-                    {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? <Check className="w-3.5 h-3.5 text-[#34704F]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copied ? 'Copied' : 'Copy'}</span>
                   </button>
                 )}
@@ -156,7 +156,7 @@ export const EncoderDecoder: React.FC = () => {
                 value={outputText}
                 readOnly
                 rows={8}
-                className="w-full bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 text-xs sm:text-sm font-mono text-slate-800 dark:text-slate-200 focus:outline-none"
+                className="w-full bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] rounded-lg p-3.5 text-xs sm:text-sm font-mono text-[#172B3A] dark:text-[#F2F4F7] focus:outline-none"
                 placeholder="Result will appear here..."
               />
             </div>

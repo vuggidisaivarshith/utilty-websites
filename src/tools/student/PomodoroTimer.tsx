@@ -94,16 +94,16 @@ export const PomodoroTimer: React.FC = () => {
         'Track your completed daily study pomodoro streaks automatically.'
       ]}
     >
-      <div className="max-w-2xl mx-auto bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-subtle text-center space-y-8">
+      <div className="max-w-2xl mx-auto bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 sm:p-10 shadow-subtle text-center space-y-8">
         
         {/* Mode Selector */}
-        <div className="inline-flex bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl text-xs sm:text-sm font-bold">
+        <div className="inline-flex bg-[#F7F6F2] dark:bg-[#121A21] p-1.5 rounded-lg border border-[#E9E7DF] dark:border-[#273541] text-xs sm:text-sm font-semibold">
           <button
             onClick={() => switchMode('pomodoro')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-1.5 ${
+            className={`px-4 py-2 rounded transition-all flex items-center space-x-1.5 ${
               mode === 'pomodoro'
-                ? 'bg-rose-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                ? 'bg-[#347568] text-white shadow-xs'
+                : 'text-[#52616B] dark:text-[#94A3B8] hover:text-[#172B3A]'
             }`}
           >
             <BookOpen className="w-4 h-4" />
@@ -111,10 +111,10 @@ export const PomodoroTimer: React.FC = () => {
           </button>
           <button
             onClick={() => switchMode('shortBreak')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-1.5 ${
+            className={`px-4 py-2 rounded transition-all flex items-center space-x-1.5 ${
               mode === 'shortBreak'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                ? 'bg-[#34704F] text-white shadow-xs'
+                : 'text-[#52616B] dark:text-[#94A3B8] hover:text-[#172B3A]'
             }`}
           >
             <Coffee className="w-4 h-4" />
@@ -122,10 +122,10 @@ export const PomodoroTimer: React.FC = () => {
           </button>
           <button
             onClick={() => switchMode('longBreak')}
-            className={`px-4 py-2 rounded-xl transition-all flex items-center space-x-1.5 ${
+            className={`px-4 py-2 rounded transition-all flex items-center space-x-1.5 ${
               mode === 'longBreak'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                ? 'bg-[#172B3A] dark:bg-[#273541] text-white shadow-xs'
+                : 'text-[#52616B] dark:text-[#94A3B8] hover:text-[#172B3A]'
             }`}
           >
             <Coffee className="w-4 h-4" />
@@ -135,13 +135,13 @@ export const PomodoroTimer: React.FC = () => {
 
         {/* Big Time Display */}
         <div className="relative py-4">
-          <div className="text-7xl sm:text-8xl font-black tracking-tight text-slate-900 dark:text-white font-mono">
+          <div className="text-7xl sm:text-8xl font-black tracking-tight text-[#172B3A] dark:text-[#F2F4F7] font-mono tabular-nums">
             {formattedTime}
           </div>
-          <div className="w-48 h-2 bg-slate-100 dark:bg-slate-800 rounded-full mx-auto mt-4 overflow-hidden">
+          <div className="w-48 h-2 bg-[#E9E7DF] dark:bg-[#273541] rounded-full mx-auto mt-4 overflow-hidden">
             <div
               className={`h-full transition-all duration-500 ${
-                mode === 'pomodoro' ? 'bg-rose-500' : 'bg-emerald-500'
+                mode === 'pomodoro' ? 'bg-[#347568]' : 'bg-[#34704F]'
               }`}
               style={{ width: `${progressPercent}%` }}
             />
@@ -152,8 +152,8 @@ export const PomodoroTimer: React.FC = () => {
         <div className="flex items-center justify-center space-x-4">
           <button
             onClick={() => setIsRunning(!isRunning)}
-            className={`px-8 py-4 rounded-2xl text-base font-extrabold text-white flex items-center space-x-2 shadow-lg transition-transform hover:scale-105 active:scale-95 ${
-              isRunning ? 'bg-amber-600 shadow-amber-500/20' : 'bg-rose-600 shadow-rose-500/20'
+            className={`px-8 py-3.5 rounded-lg text-sm sm:text-base font-bold text-white flex items-center space-x-2 transition-colors min-h-[44px] ${
+              isRunning ? 'bg-[#A66A22] hover:bg-[#A66A22]/90' : 'bg-[#347568] hover:bg-[#295C52]'
             }`}
           >
             {isRunning ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 fill-current" />}
@@ -162,7 +162,7 @@ export const PomodoroTimer: React.FC = () => {
 
           <button
             onClick={handleReset}
-            className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 transition-colors"
+            className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
             title="Reset interval"
           >
             <RotateCcw className="w-5 h-5" />
@@ -170,9 +170,9 @@ export const PomodoroTimer: React.FC = () => {
         </div>
 
         {/* Sessions Counter */}
-        <div className="pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-center space-x-6 text-xs sm:text-sm text-slate-500">
+        <div className="pt-6 border-t border-[#E9E7DF] dark:border-[#273541] flex items-center justify-center space-x-6 text-xs sm:text-sm text-[#52616B] dark:text-[#94A3B8]">
           <div>
-            Completed Focus Intervals: <strong className="text-slate-900 dark:text-white text-base ml-1">{completedSessions}</strong>
+            Completed Focus Intervals: <strong className="text-[#172B3A] dark:text-[#F2F4F7] text-base ml-1 tabular-nums">{completedSessions}</strong>
           </div>
         </div>
       </div>

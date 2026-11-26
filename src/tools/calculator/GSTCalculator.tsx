@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ToolLayout } from '../../components/layout/ToolLayout';
 import { getToolById } from '../../registry/tools';
-import { Copy, Check, Percent, ArrowRightLeft } from 'lucide-react';
+import { Copy, Check } from 'lucide-react';
 
 export const GSTCalculator: React.FC = () => {
   const tool = getToolById('gst-calculator')!;
@@ -12,13 +12,6 @@ export const GSTCalculator: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
   const predefinedRates = [5, 12, 18, 28];
-
-  // Exclusive (Adding GST):
-  // GST Amount = (Original Cost × GST Rate) / 100
-  // Net Price = Original Cost + GST Amount
-  // Inclusive (Removing GST):
-  // Original Cost = (Price including GST × 100) / (100 + GST Rate)
-  // GST Amount = Price including GST - Original Cost
 
   let originalCost = 0;
   let gstAmount = 0;
@@ -57,35 +50,42 @@ export const GSTCalculator: React.FC = () => {
       tool={tool}
       onReset={handleReset}
       instructions={[
-        'Choose whether to Add GST (exclusive) or Remove GST (inclusive).',
-        'Enter the initial monetary amount.',
-        'Select a standard tax slab (5%, 12%, 18%, 28%) or type a custom percentage.',
-        'Toggle between Intra-State (CGST + SGST) and Inter-State (IGST) to see the statutory breakdown.'
+        'Select whether to Add GST (exclusive calculation) or Remove GST (inclusive calculation).',
+        'Enter the monetary amount in rupees.',
+        'Choose a standard statutory slab (5%, 12%, 18%, 28%) or type a custom percentage.',
+        'Toggle between Intra-State (CGST + SGST) and Inter-State (IGST) for invoice breakdown.'
+      ]}
+      assumptions={[
+        'Intra-state transactions split the tax liability equally between Central GST (CGST) and State GST (SGST).',
+        'Inter-state transactions apply Integrated GST (IGST) in full.',
+        'Calculations conform to Section 15 of the Central Goods and Services Tax Act.'
       ]}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Controls */}
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-subtle space-y-6">
-          <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Tax Parameters</h2>
-            {/* Mode switcher: Exclusive vs Inclusive */}
-            <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-xs font-semibold">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Controls Form */}
+        <div className="lg:col-span-7 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E9E7DF] dark:border-[#273541]">
+            <h2 className="text-base font-bold text-[#172B3A] dark:text-[#F2F4F7]">Tax Parameters</h2>
+            {/* Mode Switcher */}
+            <div className="flex bg-[#F7F6F2] dark:bg-[#121A21] p-1 rounded-lg border border-[#E9E7DF] dark:border-[#273541] text-xs font-semibold">
               <button
+                type="button"
                 onClick={() => setCalcType('exclusive')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
+                className={`px-3 py-1.5 rounded transition-colors min-h-[34px] ${
                   calcType === 'exclusive'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                    ? 'bg-white dark:bg-[#1A242D] text-[#347568] shadow-subtle'
+                    : 'text-[#52616B] hover:text-[#172B3A]'
                 }`}
               >
                 Add GST (Exclusive)
               </button>
               <button
+                type="button"
                 onClick={() => setCalcType('inclusive')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
+                className={`px-3 py-1.5 rounded transition-colors min-h-[34px] ${
                   calcType === 'inclusive'
-                    ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                    ? 'bg-white dark:bg-[#1A242D] text-[#347568] shadow-subtle'
+                    : 'text-[#52616B] hover:text-[#172B3A]'
                 }`}
               >
                 Remove GST (Inclusive)
@@ -95,26 +95,26 @@ export const GSTCalculator: React.FC = () => {
 
           {/* Amount input */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-              {calcType === 'exclusive' ? 'Base / Net Amount (₹)' : 'Total Gross Amount with GST (₹)'}
+            <label className="block text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] mb-2">
+              {calcType === 'exclusive' ? 'Net Base Amount (₹)' : 'Gross Amount with GST (₹)'}
             </label>
             <div className="relative">
-              <span className="absolute left-4 top-3.5 text-base font-bold text-slate-400">₹</span>
+              <span className="absolute left-3.5 top-3 text-sm font-bold text-[#52616B]">₹</span>
               <input
                 type="number"
                 min="0"
                 step="any"
                 value={amount}
                 onChange={(e) => setAmount(Math.max(0, Number(e.target.value)))}
-                className="w-full pl-9 pr-4 py-3 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl text-lg font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="w-full pl-8 pr-4 py-2.5 bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] rounded-lg text-base font-bold text-[#172B3A] dark:text-[#F2F4F7] tabular-nums focus:outline-none focus:ring-1 focus:ring-[#347568] min-h-[44px]"
               />
             </div>
           </div>
 
-          {/* GST Slabs */}
+          {/* Slabs */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-              Select GST Rate (%)
+            <label className="block text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] mb-2">
+              Statutory GST Rate (%)
             </label>
             <div className="grid grid-cols-4 gap-2 mb-3">
               {predefinedRates.map((rate) => (
@@ -122,10 +122,10 @@ export const GSTCalculator: React.FC = () => {
                   key={rate}
                   type="button"
                   onClick={() => setGstRate(rate)}
-                  className={`py-2.5 rounded-xl text-sm font-bold border transition-all ${
+                  className={`py-2 rounded-lg text-sm font-bold border transition-colors min-h-[40px] ${
                     gstRate === rate
-                      ? 'bg-blue-50 dark:bg-blue-950/60 border-blue-500 text-blue-600 dark:text-blue-400 ring-2 ring-blue-500/20'
-                      : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 text-slate-700 dark:text-slate-300'
+                      ? 'bg-[#EBF2F0] dark:bg-[#182E29] border-[#347568] text-[#347568] dark:text-[#479585]'
+                      : 'border-[#E9E7DF] dark:border-[#273541] hover:bg-[#F7F6F2] dark:hover:bg-[#121A21] text-[#172B3A] dark:text-[#F2F4F7]'
                   }`}
                 >
                   {rate}%
@@ -134,8 +134,8 @@ export const GSTCalculator: React.FC = () => {
             </div>
 
             <div className="flex items-center space-x-2">
-              <span className="text-xs text-slate-500 dark:text-slate-400">Or custom rate:</span>
-              <div className="flex items-center space-x-1 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-1 bg-slate-50 dark:bg-slate-800">
+              <span className="text-xs text-[#52616B]">Or specify custom rate:</span>
+              <div className="flex items-center space-x-1 border border-[#E9E7DF] dark:border-[#273541] rounded-lg px-2.5 py-1 bg-[#F7F6F2] dark:bg-[#121A21]">
                 <input
                   type="number"
                   min="0"
@@ -143,117 +143,117 @@ export const GSTCalculator: React.FC = () => {
                   step="0.1"
                   value={gstRate}
                   onChange={(e) => setGstRate(Math.max(0, Number(e.target.value)))}
-                  className="w-16 text-right bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none"
+                  className="w-16 text-right bg-transparent text-sm font-bold text-[#172B3A] dark:text-[#F2F4F7] tabular-nums focus:outline-none"
                 />
-                <span className="text-sm font-bold text-slate-400">%</span>
+                <span className="text-xs font-semibold text-[#52616B]">%</span>
               </div>
             </div>
           </div>
 
-          {/* Transaction Type */}
+          {/* Tax Destination */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            <label className="block text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] mb-2">
               Transaction Destination
             </label>
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => setTaxSplit('intra')}
-                className={`p-3 rounded-2xl border text-left transition-all ${
+                className={`p-3 rounded-lg border text-left transition-colors min-h-[48px] ${
                   taxSplit === 'intra'
-                    ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 ring-2 ring-blue-500/20'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    ? 'border-[#347568] bg-[#EBF2F0] dark:bg-[#182E29] text-[#172B3A] dark:text-[#F2F4F7]'
+                    : 'border-[#E9E7DF] dark:border-[#273541] text-[#52616B]'
                 }`}
               >
                 <div className="font-semibold text-xs sm:text-sm">Intra-State</div>
-                <div className="text-[11px] text-slate-400 mt-0.5">Split as CGST + SGST</div>
+                <div className="text-[11px] text-[#52616B] mt-0.5">Split as CGST + SGST</div>
               </button>
 
               <button
                 type="button"
                 onClick={() => setTaxSplit('inter')}
-                className={`p-3 rounded-2xl border text-left transition-all ${
+                className={`p-3 rounded-lg border text-left transition-colors min-h-[48px] ${
                   taxSplit === 'inter'
-                    ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/40 text-blue-900 dark:text-blue-200 ring-2 ring-blue-500/20'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    ? 'border-[#347568] bg-[#EBF2F0] dark:bg-[#182E29] text-[#172B3A] dark:text-[#F2F4F7]'
+                    : 'border-[#E9E7DF] dark:border-[#273541] text-[#52616B]'
                 }`}
               >
                 <div className="font-semibold text-xs sm:text-sm">Inter-State</div>
-                <div className="text-[11px] text-slate-400 mt-0.5">Applied as IGST</div>
+                <div className="text-[11px] text-[#52616B] mt-0.5">Applied as IGST</div>
               </button>
             </div>
           </div>
         </div>
 
         {/* Output Panel */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-indigo-700 via-blue-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-4 border-b border-indigo-500/40">
-              <span className="text-xs font-semibold uppercase tracking-wider text-indigo-200">
-                GST Tax Summary
+            <div className="flex items-center justify-between pb-3 border-b border-[#E9E7DF] dark:border-[#273541]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#52616B] dark:text-[#94A3B8]">
+                Tax Calculation Summary
               </span>
               <button
                 onClick={handleCopy}
-                className="px-2.5 py-1 rounded-lg bg-indigo-500/30 hover:bg-indigo-500/50 text-xs font-medium text-white transition-colors flex items-center space-x-1"
+                className="px-2.5 py-1 rounded bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] hover:border-[#347568] text-xs font-medium text-[#172B3A] dark:text-[#F2F4F7] transition-colors flex items-center space-x-1 min-h-[32px]"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-[#34704F]" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
             </div>
 
-            <div className="mt-6">
-              <span className="text-xs text-indigo-200 font-medium">
-                {calcType === 'exclusive' ? 'Total Payable (Price + GST)' : 'Net Base Price (Excluding GST)'}
+            <div className="mt-4 p-4 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541]">
+              <span className="text-xs text-[#52616B] dark:text-[#94A3B8] font-medium block">
+                {calcType === 'exclusive' ? 'Total Gross Amount (with Tax)' : 'Net Base Amount (Excluding Tax)'}
               </span>
-              <div className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-1 text-white">
+              <div className="text-3xl sm:text-4xl font-bold tracking-tight text-[#172B3A] dark:text-[#F2F4F7] tabular-nums mt-1">
                 ₹{finalPrice.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
               </div>
             </div>
 
-            <div className="mt-8 space-y-3.5 pt-6 border-t border-indigo-500/40 text-xs sm:text-sm">
-              <div className="flex justify-between items-center text-indigo-100">
-                <span>Original Base Amount:</span>
-                <span className="font-semibold text-white">
+            <div className="mt-6 space-y-2.5 pt-4 border-t border-[#E9E7DF] dark:border-[#273541] text-xs sm:text-sm">
+              <div className="flex justify-between items-center text-[#52616B] dark:text-[#94A3B8]">
+                <span>Base / Net Price:</span>
+                <span className="font-semibold text-[#172B3A] dark:text-[#F2F4F7] tabular-nums">
                   ₹{originalCost.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
                 </span>
               </div>
 
-              <div className="flex justify-between items-center text-indigo-100">
+              <div className="flex justify-between items-center text-[#52616B] dark:text-[#94A3B8]">
                 <span>Total GST ({gstRate}%):</span>
-                <span className="font-bold text-amber-300">
+                <span className="font-bold text-[#347568] dark:text-[#479585] tabular-nums">
                   + ₹{gstAmount.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
                 </span>
               </div>
 
               {taxSplit === 'intra' ? (
                 <>
-                  <div className="flex justify-between items-center text-indigo-200 pl-3 border-l-2 border-indigo-400 text-xs">
+                  <div className="flex justify-between items-center text-[#52616B] pl-3 border-l-2 border-[#E9E7DF] dark:border-[#273541] text-xs">
                     <span>CGST ({gstRate / 2}%):</span>
-                    <span>₹{cgstAmount.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</span>
+                    <span className="tabular-nums font-mono">₹{cgstAmount.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</span>
                   </div>
-                  <div className="flex justify-between items-center text-indigo-200 pl-3 border-l-2 border-indigo-400 text-xs">
+                  <div className="flex justify-between items-center text-[#52616B] pl-3 border-l-2 border-[#E9E7DF] dark:border-[#273541] text-xs">
                     <span>SGST ({gstRate / 2}%):</span>
-                    <span>₹{sgstAmount.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</span>
+                    <span className="tabular-nums font-mono">₹{sgstAmount.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</span>
                   </div>
                 </>
               ) : (
-                <div className="flex justify-between items-center text-indigo-200 pl-3 border-l-2 border-indigo-400 text-xs">
+                <div className="flex justify-between items-center text-[#52616B] pl-3 border-l-2 border-[#E9E7DF] dark:border-[#273541] text-xs">
                   <span>IGST ({gstRate}%):</span>
-                  <span>₹{igstAmount.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</span>
+                  <span className="tabular-nums font-mono">₹{igstAmount.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}</span>
                 </div>
               )}
 
-              <div className="flex justify-between items-center text-indigo-100 pt-3 border-t border-indigo-500/30 font-bold text-sm sm:text-base">
-                <span>Total Gross Amount:</span>
-                <span className="text-white">
+              <div className="flex justify-between items-center text-[#172B3A] dark:text-[#F2F4F7] pt-2 border-t border-[#E9E7DF] dark:border-[#273541] font-bold">
+                <span>Total Payable:</span>
+                <span className="tabular-nums text-base">
                   ₹{finalPrice.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-indigo-500/30 text-[11px] text-indigo-200/70 text-center">
-            Calculations reflect official Indian GST rules under CGST Act Section 15.
+          <div className="mt-6 pt-3 border-t border-[#E9E7DF] dark:border-[#273541] text-[11px] text-[#52616B] text-center">
+            Standard Indian Goods & Services Tax formula calculations.
           </div>
         </div>
       </div>

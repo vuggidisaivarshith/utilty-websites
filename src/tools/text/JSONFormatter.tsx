@@ -74,23 +74,23 @@ export const JSONFormatter: React.FC = () => {
     >
       <div className="space-y-6">
         {/* Action Controls Bar */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-subtle flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-4 sm:p-5 shadow-subtle flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => formatJson(2)}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500 text-white hover:bg-amber-600 transition-colors"
+              className="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#347568] hover:bg-[#295C52] text-white transition-colors min-h-[44px]"
             >
               Prettify (2 Spaces)
             </button>
             <button
               onClick={() => formatJson(4)}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200"
+              className="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] transition-colors min-h-[44px]"
             >
               Prettify (4 Spaces)
             </button>
             <button
               onClick={minifyJson}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200"
+              className="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] transition-colors min-h-[44px]"
             >
               Minify
             </button>
@@ -99,9 +99,9 @@ export const JSONFormatter: React.FC = () => {
           <div className="flex items-center space-x-2">
             <button
               onClick={handleCopy}
-              className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 flex items-center space-x-1.5"
+              className="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] flex items-center space-x-1.5 transition-colors min-h-[44px]"
             >
-              {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+              {copied ? <Check className="w-4 h-4 text-[#34704F]" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
             <button
@@ -109,7 +109,7 @@ export const JSONFormatter: React.FC = () => {
                 setInputJson('');
                 setError(null);
               }}
-              className="px-3 py-2 rounded-xl text-xs font-semibold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+              className="px-3 py-2 rounded-lg text-xs font-semibold text-[#A53D3D] hover:bg-[#A53D3D]/10 min-h-[44px] transition-colors"
             >
               Clear
             </button>
@@ -118,22 +118,22 @@ export const JSONFormatter: React.FC = () => {
 
         {/* Status notification */}
         {error ? (
-          <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 text-xs sm:text-sm flex items-start space-x-2.5">
-            <AlertCircle className="w-5 h-5 flex-shrink-0 text-rose-500" />
+          <div className="p-3.5 rounded-lg bg-[#A53D3D]/10 border border-[#A53D3D]/30 text-[#A53D3D] text-xs sm:text-sm flex items-start space-x-2.5">
+            <AlertCircle className="w-5 h-5 flex-shrink-0 text-[#A53D3D]" />
             <div>
               <span className="font-bold">Invalid JSON Syntax: </span>
               <span>{error}</span>
             </div>
           </div>
         ) : (
-          <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-xs flex items-center space-x-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-            <span className="font-semibold">Valid JSON Syntax</span>
+          <div className="p-3 rounded-lg bg-[#34704F]/10 border border-[#34704F]/30 text-[#34704F] text-xs flex items-center space-x-2 font-semibold">
+            <CheckCircle2 className="w-4 h-4 text-[#34704F]" />
+            <span>Valid JSON Syntax</span>
           </div>
         )}
 
         {/* Code Editor */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-6 shadow-subtle">
+        <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-4 sm:p-5 shadow-subtle">
           <textarea
             value={inputJson}
             onChange={(e) => {
@@ -148,7 +148,7 @@ export const JSONFormatter: React.FC = () => {
               }
             }}
             rows={16}
-            className="w-full bg-slate-900 text-emerald-400 font-mono text-xs sm:text-sm p-4 rounded-2xl focus:outline-none focus:ring-2 focus:ring-amber-500 leading-relaxed"
+            className="w-full bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] font-mono text-xs sm:text-sm p-4 rounded-lg focus:outline-none focus:border-[#347568] leading-relaxed"
             placeholder="Paste your JSON here..."
             spellCheck={false}
           />

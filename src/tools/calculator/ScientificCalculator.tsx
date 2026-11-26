@@ -111,77 +111,77 @@ export const ScientificCalculator: React.FC = () => {
         'Use advanced scientific functions: square root, logarithms, powers, and mathematical constants (π, e).'
       ]}
     >
-      <div className="max-w-md mx-auto bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
+      <div className="max-w-md mx-auto bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle space-y-4">
         
         {/* Top bar with DEG/RAD mode & Copy */}
-        <div className="flex items-center justify-between text-xs font-semibold pb-2 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between text-xs font-semibold pb-2 border-b border-[#E9E7DF] dark:border-[#273541]">
           <button
             type="button"
             onClick={() => setDegMode(!degMode)}
-            className="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200/60"
+            className="px-2.5 py-1 rounded bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] transition-colors"
           >
             {degMode ? 'DEG' : 'RAD'}
           </button>
           <button
             onClick={handleCopy}
-            className="text-slate-400 hover:text-blue-600 flex items-center space-x-1"
+            className="text-[#52616B] hover:text-[#347568] dark:text-[#94A3B8] flex items-center space-x-1"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[#34704F]" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
 
         {/* Display Screen */}
-        <div className="bg-slate-900 text-white rounded-2xl p-5 text-right font-mono text-3xl sm:text-4xl font-extrabold tracking-tight overflow-x-auto select-all">
+        <div className="bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] rounded-lg p-5 text-right font-mono text-3xl sm:text-4xl font-bold tracking-tight overflow-x-auto select-all tabular-nums">
           {display}
         </div>
 
         {/* Scientific & Arithmetic Keypad */}
-        <div className="grid grid-cols-5 gap-2 text-xs sm:text-sm font-bold">
+        <div className="grid grid-cols-5 gap-2 text-xs sm:text-sm font-semibold">
           
           {/* Scientific row 1 */}
-          <button onClick={() => handleFunc('sin')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">sin</button>
-          <button onClick={() => handleFunc('cos')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">cos</button>
-          <button onClick={() => handleFunc('tan')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">tan</button>
-          <button onClick={() => handleDigit('π')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">π</button>
-          <button onClick={() => handleDigit('e')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">e</button>
+          <button onClick={() => handleFunc('sin')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">sin</button>
+          <button onClick={() => handleFunc('cos')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">cos</button>
+          <button onClick={() => handleFunc('tan')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">tan</button>
+          <button onClick={() => handleDigit('π')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">π</button>
+          <button onClick={() => handleDigit('e')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">e</button>
 
           {/* Scientific row 2 */}
-          <button onClick={() => handleFunc('sqrt')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">√</button>
-          <button onClick={() => handleFunc('sq')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">x²</button>
-          <button onClick={() => handleFunc('log')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">log</button>
-          <button onClick={() => handleFunc('ln')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">ln</button>
-          <button onClick={() => handleFunc('fact')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">n!</button>
+          <button onClick={() => handleFunc('sqrt')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">√</button>
+          <button onClick={() => handleFunc('sq')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">x²</button>
+          <button onClick={() => handleFunc('log')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">log</button>
+          <button onClick={() => handleFunc('ln')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">ln</button>
+          <button onClick={() => handleFunc('fact')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">n!</button>
 
           {/* Standard row 1 */}
-          <button onClick={() => handleDigit('(')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">(</button>
-          <button onClick={() => handleDigit(')')} className="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200">)</button>
-          <button onClick={handleDelete} className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 hover:bg-rose-100 flex items-center justify-center"><Delete className="w-4 h-4" /></button>
-          <button onClick={handleClear} className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 hover:bg-rose-100">C</button>
-          <button onClick={() => handleOperator('÷')} className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 hover:bg-blue-100 text-base">÷</button>
+          <button onClick={() => handleDigit('(')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">(</button>
+          <button onClick={() => handleDigit(')')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#E9E7DF] transition-colors">)</button>
+          <button onClick={handleDelete} className="p-3 rounded-lg bg-[#A53D3D]/10 text-[#A53D3D] hover:bg-[#A53D3D]/20 border border-[#A53D3D]/30 flex items-center justify-center transition-colors"><Delete className="w-4 h-4" /></button>
+          <button onClick={handleClear} className="p-3 rounded-lg bg-[#A53D3D]/10 text-[#A53D3D] hover:bg-[#A53D3D]/20 border border-[#A53D3D]/30 font-bold transition-colors">C</button>
+          <button onClick={() => handleOperator('÷')} className="p-3 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#347568] dark:text-[#479585] hover:border-[#347568] text-base font-bold transition-colors">÷</button>
 
           {/* Keypad numbers */}
-          <button onClick={() => handleDigit('7')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">7</button>
-          <button onClick={() => handleDigit('8')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">8</button>
-          <button onClick={() => handleDigit('9')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">9</button>
-          <button onClick={() => handleOperator('×')} className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 hover:bg-blue-100 text-base">×</button>
-          <button onClick={() => handleOperator('-')} className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 hover:bg-blue-100 text-base">-</button>
+          <button onClick={() => handleDigit('7')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">7</button>
+          <button onClick={() => handleDigit('8')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">8</button>
+          <button onClick={() => handleDigit('9')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">9</button>
+          <button onClick={() => handleOperator('×')} className="p-3.5 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#347568] dark:text-[#479585] hover:border-[#347568] text-base font-bold transition-colors">×</button>
+          <button onClick={() => handleOperator('-')} className="p-3.5 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#347568] dark:text-[#479585] hover:border-[#347568] text-base font-bold transition-colors">-</button>
 
-          <button onClick={() => handleDigit('4')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">4</button>
-          <button onClick={() => handleDigit('5')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">5</button>
-          <button onClick={() => handleDigit('6')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">6</button>
-          <button onClick={() => handleOperator('+')} className="p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 hover:bg-blue-100 text-base col-span-2">+</button>
+          <button onClick={() => handleDigit('4')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">4</button>
+          <button onClick={() => handleDigit('5')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">5</button>
+          <button onClick={() => handleDigit('6')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">6</button>
+          <button onClick={() => handleOperator('+')} className="p-3.5 rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#347568] dark:text-[#479585] hover:border-[#347568] text-base font-bold col-span-2 transition-colors">+</button>
 
-          <button onClick={() => handleDigit('1')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">1</button>
-          <button onClick={() => handleDigit('2')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">2</button>
-          <button onClick={() => handleDigit('3')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">3</button>
-          <button onClick={() => handleDigit('0')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">0</button>
-          <button onClick={() => handleDigit('.')} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-slate-900 dark:text-white hover:bg-slate-200 text-base">.</button>
+          <button onClick={() => handleDigit('1')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">1</button>
+          <button onClick={() => handleDigit('2')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">2</button>
+          <button onClick={() => handleDigit('3')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">3</button>
+          <button onClick={() => handleDigit('0')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">0</button>
+          <button onClick={() => handleDigit('.')} className="p-3.5 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:bg-[#F7F6F2] text-base font-semibold tabular-nums transition-colors">.</button>
 
           {/* Equal button spanning full width */}
           <button
             onClick={handleCalculate}
-            className="p-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-lg col-span-5 shadow-md shadow-blue-500/20"
+            className="p-3.5 rounded-lg bg-[#347568] hover:bg-[#295C52] text-white font-bold text-lg col-span-5 shadow-xs transition-colors"
           >
             =
           </button>

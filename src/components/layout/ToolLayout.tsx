@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Heart, Share2, RotateCcw, Check, HelpCircle, BookOpen, Layers } from 'lucide-react';
-import { ToolItem } from '../../types/tool';
+import type { ToolItem } from '../../types/tool';
 import { Breadcrumbs } from '../common/Breadcrumbs';
 import { DynamicIcon } from '../common/DynamicIcon';
 import { AdSlot } from '../common/AdSlot';
@@ -15,6 +15,7 @@ interface ToolLayoutProps {
   onReset?: () => void;
   instructions?: string[];
   customFormula?: React.ReactNode;
+  assumptions?: string[];
 }
 
 export const ToolLayout: React.FC<ToolLayoutProps> = ({
@@ -22,12 +23,13 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   children,
   onReset,
   instructions,
-  customFormula
+  customFormula,
+  assumptions
 }) => {
   const { isFavorite, toggleFavorite } = useFavorites();
   const [copiedShare, setCopiedShare] = useState(false);
   const favorite = isFavorite(tool.id);
-  const relatedTools = getRelatedTools(tool, 4);
+  const relatedTools = getRelatedTools(tool, 3);
 
   const handleShare = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -43,15 +45,15 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   return (
     <>
       <SEOHead
-        title={tool.name}
+        title={`${tool.name} – Free Online Utility`}
         description={tool.description}
         canonicalPath={tool.path}
         jsonLd={{
           '@context': 'https://schema.org',
-          '@type': 'SoftwareApplication',
+          '@type': 'WebApplication',
           name: tool.name,
-          operatingSystem: 'Any',
           applicationCategory: 'UtilityApplication',
+          operatingSystem: 'All',
           description: tool.description,
           offers: {
             '@type': 'Offer',
@@ -61,39 +63,33 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
         {/* Breadcrumb Navigation */}
         <Breadcrumbs items={breadcrumbs} />
 
-        {/* Tool Header */}
-        <div className="mt-3 mb-8 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-start space-x-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-500/20">
-              <DynamicIcon name={tool.iconName} className="w-7 h-7" />
+        {/* Minimal Tool Header - Calm, Editorial, Fast to Access */}
+        <div className="mt-2 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E9E7DF] dark:border-[#273541]">
+          <div>
+            <div className="flex items-center space-x-2 text-xs font-semibold text-[#52616B] dark:text-[#94A3B8]">
+              <span className="text-[#347568] dark:text-[#479585]">{tool.subcategory}</span>
+              <span>·</span>
+              <span>Client-Side Utility</span>
             </div>
-            <div>
-              <div className="flex items-center space-x-2">
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200/60 dark:border-blue-900">
-                  {tool.subcategory}
-                </span>
-                <span className="text-xs text-slate-400">100% Free · Client-Side</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1.5 tracking-tight">
-                {tool.name}
-              </h1>
-              <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-                {tool.description}
-              </p>
-            </div>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#172B3A] dark:text-[#F2F4F7] mt-1">
+              {tool.name}
+            </h1>
+            <p className="mt-1 text-sm text-[#52616B] dark:text-[#94A3B8] max-w-3xl leading-relaxed">
+              {tool.description}
+            </p>
           </div>
 
-          {/* Action buttons */}
-          <div className="flex items-center space-x-2 self-start md:self-center flex-shrink-0">
+          {/* Quick Actions (Reset, Share, Favorite) */}
+          <div className="flex items-center space-x-2 flex-shrink-0">
             {onReset && (
               <button
                 onClick={onReset}
-                className="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center space-x-1.5"
-                title="Reset fields to default"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#52616B] dark:text-[#94A3B8] bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] hover:text-[#172B3A] hover:border-[#347568] transition-colors flex items-center space-x-1.5 shadow-subtle min-h-[36px]"
+                title="Reset fields to defaults"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset</span>
@@ -102,13 +98,13 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
             <button
               onClick={handleShare}
-              className="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center space-x-1.5"
-              title="Copy share link"
+              className="px-3 py-1.5 rounded-lg text-xs font-medium text-[#52616B] dark:text-[#94A3B8] bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] hover:text-[#172B3A] hover:border-[#347568] transition-colors flex items-center space-x-1.5 shadow-subtle min-h-[36px]"
+              title="Copy page URL"
             >
               {copiedShare ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-500" />
-                  <span className="text-emerald-600">Copied!</span>
+                  <Check className="w-3.5 h-3.5 text-[#34704F]" />
+                  <span className="text-[#34704F] font-semibold">Copied</span>
                 </>
               ) : (
                 <>
@@ -120,91 +116,108 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
 
             <button
               onClick={() => toggleFavorite(tool.id)}
-              className={`p-2 rounded-xl border transition-colors ${
+              className={`w-9 h-9 flex items-center justify-center rounded-lg border shadow-subtle transition-colors min-h-[36px] ${
                 favorite
-                  ? 'bg-rose-50 border-rose-200 text-rose-500 dark:bg-rose-950/40 dark:border-rose-900'
-                  : 'bg-slate-100 border-transparent text-slate-500 hover:text-rose-500 dark:bg-slate-800 dark:text-slate-400'
+                  ? 'bg-white dark:bg-[#1A242D] border-[#A53D3D] text-[#A53D3D]'
+                  : 'bg-white dark:bg-[#1A242D] border-[#E9E7DF] dark:border-[#273541] text-[#52616B] hover:text-[#A53D3D]'
               }`}
-              title={favorite ? 'Remove from favorites' : 'Add to favorites'}
+              title={favorite ? 'Remove from saved' : 'Save tool'}
+              aria-label="Toggle favorite"
             >
-              <Heart className={`w-4 h-4 ${favorite ? 'fill-rose-500' : ''}`} />
+              <Heart className={`w-4 h-4 ${favorite ? 'fill-[#A53D3D]' : ''}`} />
             </button>
           </div>
         </div>
 
-        {/* Primary Interactive Tool Area */}
-        <div className="relative">{children}</div>
+        {/* PRIMARY FUNCTIONAL TOOL AREA (Immediate access before long content) */}
+        <section aria-label="Tool interface" className="relative my-4">
+          {children}
+        </section>
 
-        {/* Top/Mid Ad Slot (Non-obstructive) */}
+        {/* Non-intrusive Ad Slot */}
         <AdSlot />
 
-        {/* Documentation, Formulas, How-to, & Educational Content */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* DOCUMENTATION, METHODOLOGY, WORKED EXAMPLES & FAQS */}
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-8 pt-8 border-t border-[#E9E7DF] dark:border-[#273541]">
           
-          {/* Instructions & Formula */}
+          {/* Main Informational Content */}
           <div className="lg:col-span-2 space-y-8">
+            
             {/* Step-by-step instructions */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-subtle">
-              <div className="flex items-center space-x-2.5 text-slate-900 dark:text-white font-bold text-lg mb-4">
-                <BookOpen className="w-5 h-5 text-blue-600" />
+            <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle">
+              <div className="flex items-center space-x-2 text-[#172B3A] dark:text-[#F2F4F7] font-bold text-base mb-3">
+                <BookOpen className="w-4 h-4 text-[#347568]" />
                 <h2>How to Use {tool.name}</h2>
               </div>
-              <ol className="list-decimal list-inside space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <ol className="list-decimal list-inside space-y-2 text-sm text-[#52616B] dark:text-[#94A3B8] leading-relaxed">
                 {instructions && instructions.length > 0 ? (
                   instructions.map((step, idx) => (
                     <li key={idx} className="pl-1">
-                      <span className="font-medium text-slate-800 dark:text-slate-200">{step}</span>
+                      <span className="text-[#172B3A] dark:text-[#F2F4F7] font-medium">{step}</span>
                     </li>
                   ))
                 ) : (
                   <>
-                    <li>Enter or select your desired parameters in the input form on the left.</li>
-                    <li>The output and visualization update dynamically in real time without refreshing.</li>
-                    <li>Use the copy or export buttons to easily save or share your results.</li>
+                    <li>Specify your parameters in the input fields provided.</li>
+                    <li>The output recalculates automatically in your browser.</li>
+                    <li>Use the copy or reset controls as needed.</li>
                   </>
                 )}
               </ol>
             </div>
 
-            {/* Formula / Methodology */}
-            {(tool.formula || customFormula) && (
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-subtle">
-                <div className="flex items-center space-x-2.5 text-slate-900 dark:text-white font-bold text-lg mb-4">
-                  <Layers className="w-5 h-5 text-indigo-600" />
-                  <h2>Calculation Formula & Methodology</h2>
+            {/* Formula, Methodology & Assumptions */}
+            {(tool.formula || customFormula || assumptions) && (
+              <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle space-y-4">
+                <div className="flex items-center space-x-2 text-[#172B3A] dark:text-[#F2F4F7] font-bold text-base">
+                  <Layers className="w-4 h-4 text-[#347568]" />
+                  <h2>Calculation Methodology</h2>
                 </div>
+
                 {customFormula ? (
                   customFormula
-                ) : (
-                  <div>
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/80 rounded-xl font-mono text-sm text-blue-700 dark:text-blue-300 border border-slate-200 dark:border-slate-700 overflow-x-auto">
-                      {tool.formula}
-                    </div>
-                    {tool.example && (
-                      <div className="mt-4 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-                        <strong className="text-slate-800 dark:text-slate-200">Practical Example: </strong>
-                        {tool.example}
-                      </div>
-                    )}
+                ) : tool.formula ? (
+                  <div className="p-3.5 bg-[#F7F6F2] dark:bg-[#121A21] rounded-lg font-mono text-xs sm:text-sm text-[#172B3A] dark:text-[#F2F4F7] border border-[#E9E7DF] dark:border-[#273541] overflow-x-auto">
+                    {tool.formula}
+                  </div>
+                ) : null}
+
+                {/* Practical Example */}
+                {tool.example && (
+                  <div className="text-xs sm:text-sm text-[#52616B] dark:text-[#94A3B8] leading-relaxed bg-[#F7F6F2]/60 dark:bg-[#121A21]/60 p-3.5 rounded-lg border border-[#E9E7DF] dark:border-[#273541]">
+                    <strong className="text-[#172B3A] dark:text-[#F2F4F7]">Worked Example: </strong>
+                    {tool.example}
+                  </div>
+                )}
+
+                {/* Calculation Assumptions */}
+                {assumptions && assumptions.length > 0 && (
+                  <div className="pt-2 text-xs text-[#52616B] dark:text-[#94A3B8] space-y-1">
+                    <strong className="text-[#172B3A] dark:text-[#F2F4F7] block">Important Assumptions:</strong>
+                    <ul className="list-disc list-inside space-y-1">
+                      {assumptions.map((assump, i) => (
+                        <li key={i}>{assump}</li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
             )}
 
-            {/* FAQs */}
+            {/* Frequently Asked Questions */}
             {tool.faq && tool.faq.length > 0 && (
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-subtle">
-                <div className="flex items-center space-x-2.5 text-slate-900 dark:text-white font-bold text-lg mb-4">
-                  <HelpCircle className="w-5 h-5 text-emerald-600" />
+              <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle">
+                <div className="flex items-center space-x-2 text-[#172B3A] dark:text-[#F2F4F7] font-bold text-base mb-4">
+                  <HelpCircle className="w-4 h-4 text-[#347568]" />
                   <h2>Frequently Asked Questions</h2>
                 </div>
                 <div className="space-y-4">
                   {tool.faq.map((item, idx) => (
-                    <div key={idx} className="border-b border-slate-100 dark:border-slate-800/80 pb-3 last:border-b-0">
-                      <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 mb-1">
+                    <div key={idx} className="border-b border-[#E9E7DF] dark:border-[#273541] pb-3 last:border-b-0">
+                      <h3 className="font-semibold text-sm text-[#172B3A] dark:text-[#F2F4F7] mb-1">
                         {item.q}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#52616B] dark:text-[#94A3B8] leading-relaxed">
                         {item.a}
                       </p>
                     </div>
@@ -214,21 +227,21 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
             )}
           </div>
 
-          {/* Sidebar / Related Tools & Privacy info */}
+          {/* Sidebar / Related Topical Tools */}
           <div className="space-y-6">
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-900 dark:to-slate-800/60 border border-blue-100 dark:border-slate-800 rounded-2xl p-6">
-              <h3 className="font-bold text-slate-900 dark:text-white text-base mb-2">
-                Fast & 100% Private
+            <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-5 shadow-subtle">
+              <h3 className="font-bold text-[#172B3A] dark:text-[#F2F4F7] text-sm mb-1.5">
+                Client-Side Processing
               </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                Calculations and file transformations are processed locally in your browser. No files, calculations, or financial figures are sent to any server.
+              <p className="text-xs text-[#52616B] dark:text-[#94A3B8] leading-relaxed">
+                Calculations, formatting, and file resizing are processed directly in your local browser runtime. No financial figures or files are transmitted to remote servers.
               </p>
             </div>
 
-            {/* Related Tools */}
+            {/* Topical Internal Linking (Related Tools) */}
             {relatedTools.length > 0 && (
               <div>
-                <h3 className="font-bold text-slate-900 dark:text-white text-base mb-3">
+                <h3 className="font-bold text-[#172B3A] dark:text-[#F2F4F7] text-sm mb-3">
                   Related Utilities
                 </h3>
                 <div className="space-y-3">

@@ -6,11 +6,6 @@ import {
   Moon, 
   Menu, 
   X, 
-  Calculator, 
-  GraduationCap, 
-  Receipt, 
-  Image as ImageIcon, 
-  FileText,
   Heart
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
@@ -26,12 +21,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
 
-  // Close mobile menu on page change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Global hotkey Ctrl+K / Cmd+K to open search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
@@ -44,11 +37,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
   }, [onOpenSearch]);
 
   const navLinks = [
-    { name: 'Calculators', path: '/calculators', icon: Calculator, color: 'text-blue-600' },
-    { name: 'Student Tools', path: '/students', icon: GraduationCap, color: 'text-emerald-600' },
-    { name: 'Business Tools', path: '/business', icon: Receipt, color: 'text-indigo-600' },
-    { name: 'Social Media', path: '/social-media', icon: ImageIcon, color: 'text-rose-600' },
-    { name: 'Text Tools', path: '/text-tools', icon: FileText, color: 'text-amber-600' },
+    { name: 'Calculators', path: '/calculators' },
+    { name: 'Student Tools', path: '/students' },
+    { name: 'Business Tools', path: '/business' },
+    { name: 'Social Media', path: '/social-media' },
+    { name: 'Text Tools', path: '/text-tools' },
   ];
 
   const isActive = (path: string) => {
@@ -56,23 +49,21 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md transition-colors">
+    <header className="sticky top-0 z-40 w-full border-b border-[#E9E7DF] dark:border-[#273541] bg-[#F7F6F2]/95 dark:bg-[#121A21]/95 backdrop-blur-sm transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
-          {/* Logo */}
+          {/* Logo - Minimal & Editorial */}
           <Link to="/" className="flex items-center space-x-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
-              <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
-                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-              </svg>
+            <div className="w-8 h-8 rounded-lg bg-[#172B3A] dark:bg-[#F2F4F7] flex items-center justify-center text-[#F7F6F2] dark:text-[#172B3A] font-bold text-sm shadow-subtle">
+              A
             </div>
-            <div>
-              <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-                ALLTOOLS<span className="text-blue-600 dark:text-blue-400">HUB</span>
+            <div className="flex items-baseline space-x-1.5">
+              <span className="text-base font-bold tracking-tight text-[#172B3A] dark:text-[#F2F4F7]">
+                ALLTOOLS<span className="text-[#347568] dark:text-[#479585]">HUB</span>
               </span>
-              <span className="hidden sm:inline-block ml-2 px-1.5 py-0.5 text-[10px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300 rounded uppercase tracking-wider">
-                Free
+              <span className="hidden sm:inline-block text-[11px] font-medium text-[#52616B] dark:text-[#94A3B8]">
+                Platform
               </span>
             </div>
           </Link>
@@ -85,62 +76,61 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors flex items-center space-x-1.5 ${
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     active
-                      ? 'bg-slate-100 text-blue-600 dark:bg-slate-800 dark:text-blue-400'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/60'
+                      ? 'bg-white dark:bg-[#1A242D] text-[#347568] dark:text-[#479585] shadow-subtle border border-[#E9E7DF] dark:border-[#273541]'
+                      : 'text-[#52616B] hover:text-[#172B3A] dark:text-[#94A3B8] dark:hover:text-[#F2F4F7] hover:bg-white/60 dark:hover:bg-[#1A242D]/60'
                   }`}
                 >
-                  <link.icon className={`w-4 h-4 ${active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'}`} />
-                  <span>{link.name}</span>
+                  {link.name}
                 </Link>
               );
             })}
           </nav>
 
-          {/* Search Bar Trigger & Controls */}
+          {/* Controls: Search Trigger, Favorites, Theme Toggle */}
           <div className="flex items-center space-x-2">
             {/* Quick Search Button */}
             <button
               onClick={onOpenSearch}
-              className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 transition-colors text-xs font-medium border border-transparent hover:border-slate-300 dark:hover:border-slate-600"
+              className="flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#1A242D] text-[#52616B] dark:text-[#94A3B8] hover:text-[#172B3A] dark:hover:text-white transition-colors text-xs font-medium border border-[#E9E7DF] dark:border-[#273541] shadow-subtle min-h-[38px]"
               aria-label="Search tools"
             >
-              <Search className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Search 260+ tools...</span>
-              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded shadow-xs text-slate-400">
+              <Search className="w-3.5 h-3.5 text-[#347568] dark:text-[#479585]" />
+              <span className="hidden sm:inline">Search tools...</span>
+              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] rounded font-mono text-[#52616B]">
                 ⌘K
               </kbd>
             </button>
 
-            {/* Favorites Counter Quick Link */}
+            {/* Saved Favorites Counter */}
             {favorites.length > 0 && (
               <button
                 onClick={onOpenSearch}
-                className="p-2 rounded-lg text-slate-500 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors relative"
-                title={`${favorites.length} Favorites saved`}
-                aria-label="Favorites"
+                className="w-9 h-9 flex items-center justify-center rounded-lg text-[#52616B] hover:text-[#A53D3D] hover:bg-white dark:hover:bg-[#1A242D] transition-colors relative border border-[#E9E7DF] dark:border-[#273541]"
+                title={`${favorites.length} Saved tools`}
+                aria-label="View saved favorite tools"
               >
-                <Heart className="w-4 h-4" />
-                <span className="absolute -top-1 -right-1 bg-rose-500 text-white rounded-full w-4 h-4 text-[10px] flex items-center justify-center font-bold">
+                <Heart className="w-4 h-4 text-[#A53D3D]" />
+                <span className="absolute -top-1 -right-1 bg-[#A53D3D] text-white rounded-full w-4 h-4 text-[10px] flex items-center justify-center font-bold tabular-nums">
                   {favorites.length}
                 </span>
               </button>
             )}
 
-            {/* Dark Mode Toggle */}
+            {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="w-9 h-9 flex items-center justify-center rounded-lg text-[#52616B] dark:text-[#94A3B8] hover:bg-white dark:hover:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] transition-colors"
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-[#A66A22]" /> : <Moon className="w-4 h-4 text-[#172B3A]" />}
             </button>
 
-            {/* Mobile Menu Button */}
+            {/* Mobile Menu Hamburger */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 lg:hidden rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="w-9 h-9 flex lg:hidden items-center justify-center rounded-lg text-[#172B3A] dark:text-[#F2F4F7] hover:bg-white dark:hover:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541]"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -149,23 +139,23 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-6 space-y-1">
-          <div className="pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div className="lg:hidden border-t border-[#E9E7DF] dark:border-[#273541] bg-[#F7F6F2] dark:bg-[#121A21] px-4 pt-3 pb-6 space-y-1">
+          <div className="pb-3 border-b border-[#E9E7DF] dark:border-[#273541]">
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenSearch();
               }}
-              className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-sm font-medium"
+              className="w-full flex items-center justify-between px-3.5 py-3 rounded-lg bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] text-sm font-medium shadow-subtle min-h-[44px]"
             >
               <div className="flex items-center space-x-2">
-                <Search className="w-4 h-4 text-slate-400" />
-                <span>Search all 260+ tools...</span>
+                <Search className="w-4 h-4 text-[#347568]" />
+                <span>Search 260+ utilities...</span>
               </div>
-              <span className="text-xs bg-white dark:bg-slate-700 px-2 py-0.5 rounded text-slate-500">
-                Search
+              <span className="text-xs bg-[#F7F6F2] dark:bg-[#121A21] px-2 py-0.5 rounded text-[#52616B] font-mono">
+                ⌘K
               </span>
             </button>
           </div>
@@ -177,24 +167,24 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSearch }) => {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors min-h-[44px] ${
                     active
-                      ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400'
-                      : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'bg-white dark:bg-[#1A242D] text-[#347568] dark:text-[#479585] font-semibold border border-[#E9E7DF] dark:border-[#273541]'
+                      : 'text-[#172B3A] dark:text-[#F2F4F7] hover:bg-white dark:hover:bg-[#1A242D]'
                   }`}
                 >
-                  <link.icon className="w-5 h-5" />
                   <span>{link.name}</span>
+                  <span className="text-xs text-[#52616B]">→</span>
                 </Link>
               );
             })}
           </div>
 
-          <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-around text-xs text-slate-500">
-            <Link to="/about" className="hover:text-blue-600">About</Link>
-            <Link to="/privacy-policy" className="hover:text-blue-600">Privacy</Link>
-            <Link to="/terms-conditions" className="hover:text-blue-600">Terms</Link>
-            <Link to="/contact" className="hover:text-blue-600">Contact</Link>
+          <div className="pt-4 border-t border-[#E9E7DF] dark:border-[#273541] flex justify-between text-xs text-[#52616B] dark:text-[#94A3B8]">
+            <Link to="/about" className="hover:text-[#347568] p-1">About</Link>
+            <Link to="/privacy-policy" className="hover:text-[#347568] p-1">Privacy</Link>
+            <Link to="/terms-conditions" className="hover:text-[#347568] p-1">Terms</Link>
+            <Link to="/contact" className="hover:text-[#347568] p-1">Contact</Link>
           </div>
         </div>
       )}

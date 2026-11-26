@@ -18,10 +18,10 @@ export const CategoryPage: React.FC = () => {
 
   if (!currentCategory) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center">
-        <h1 className="text-2xl font-bold text-slate-800 dark:text-slate-100">Category Not Found</h1>
-        <p className="mt-2 text-sm text-slate-500">The requested category does not exist.</p>
-        <Link to="/" className="mt-4 inline-block px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold">
+      <div className="max-w-4xl mx-auto px-4 py-16 text-center">
+        <h1 className="text-2xl font-bold text-[#172B3A] dark:text-[#F2F4F7]">Department Not Found</h1>
+        <p className="mt-2 text-sm text-[#52616B] dark:text-[#94A3B8]">The requested department does not exist.</p>
+        <Link to="/" className="mt-4 inline-block px-4 py-2 bg-[#347568] text-white rounded-lg text-sm font-semibold">
           Return to Homepage
         </Link>
       </div>
@@ -55,43 +55,43 @@ export const CategoryPage: React.FC = () => {
         {/* Breadcrumb Navigation */}
         <Breadcrumbs items={breadcrumbs} />
 
-        {/* Category Hero Banner */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-6">
+        {/* Category Header Banner */}
+        <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 sm:p-8 shadow-subtle flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-start space-x-4">
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0 shadow-sm">
-              <DynamicIcon name={currentCategory.iconName} className="w-8 h-8" />
+            <div className="w-12 h-12 rounded-lg bg-[#EBF2F0] dark:bg-[#182E29] text-[#347568] dark:text-[#479585] flex items-center justify-center flex-shrink-0">
+              <DynamicIcon name={currentCategory.iconName} className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200/60">
-                Department Collection
+              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-[#F7F6F2] dark:bg-[#121A21] text-[#347568] dark:text-[#479585] border border-[#E9E7DF] dark:border-[#273541]">
+                Department Directory
               </span>
-              <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mt-1.5 tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#172B3A] dark:text-[#F2F4F7] mt-1.5 tracking-tight">
                 {currentCategory.name}
               </h1>
-              <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+              <p className="mt-1 text-sm text-[#52616B] dark:text-[#94A3B8] max-w-2xl leading-relaxed">
                 {currentCategory.description}
               </p>
             </div>
           </div>
 
           <div className="text-right flex-shrink-0">
-            <div className="text-2xl font-black text-slate-900 dark:text-white">
+            <div className="text-2xl font-bold tabular-nums text-[#172B3A] dark:text-[#F2F4F7]">
               {allCategoryTools.length}
             </div>
-            <span className="text-xs text-slate-400 font-medium">Tools in this category</span>
+            <span className="text-xs text-[#52616B] dark:text-[#94A3B8]">Utilities available</span>
           </div>
         </div>
 
-        {/* Filter Bar: Subcategories & Search */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        {/* Subcategory Navigation & In-Category Search */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Subcategory Pills */}
-          <div className="flex flex-wrap gap-1.5 bg-slate-100 dark:bg-slate-800/80 p-1.5 rounded-2xl text-xs font-semibold">
+          <div className="flex flex-wrap gap-1.5 bg-white dark:bg-[#1A242D] p-1.5 rounded-xl border border-[#E9E7DF] dark:border-[#273541] text-xs font-semibold shadow-subtle">
             <button
               onClick={() => setSelectedSubcategory('all')}
-              className={`px-3.5 py-1.5 rounded-xl transition-colors ${
+              className={`px-3 py-1.5 rounded-lg transition-colors min-h-[36px] ${
                 selectedSubcategory === 'all'
-                  ? 'bg-white dark:bg-slate-700 text-blue-600 shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                  ? 'bg-[#347568] text-white shadow-subtle'
+                  : 'text-[#52616B] dark:text-[#94A3B8] hover:text-[#172B3A]'
               }`}
             >
               All Subcategories
@@ -100,10 +100,10 @@ export const CategoryPage: React.FC = () => {
               <button
                 key={subcat}
                 onClick={() => setSelectedSubcategory(subcat)}
-                className={`px-3.5 py-1.5 rounded-xl transition-colors ${
+                className={`px-3 py-1.5 rounded-lg transition-colors min-h-[36px] ${
                   selectedSubcategory === subcat
-                    ? 'bg-white dark:bg-slate-700 text-blue-600 shadow-xs'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900'
+                    ? 'bg-[#347568] text-white shadow-subtle'
+                    : 'text-[#52616B] dark:text-[#94A3B8] hover:text-[#172B3A]'
                 }`}
               >
                 {subcat}
@@ -111,15 +111,15 @@ export const CategoryPage: React.FC = () => {
             ))}
           </div>
 
-          {/* In-category search */}
-          <div className="relative min-w-[240px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          {/* In-category search filter */}
+          <div className="relative min-w-[220px]">
+            <Search className="w-4 h-4 text-[#52616B] absolute left-3 top-2.5" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Filter in ${currentCategory.name}...`}
-              className="w-full pl-9 pr-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full pl-9 pr-3 py-2 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-lg text-xs font-medium text-[#172B3A] dark:text-[#F2F4F7] focus:outline-none focus:ring-1 focus:ring-[#347568]"
             />
           </div>
         </div>
@@ -132,12 +132,12 @@ export const CategoryPage: React.FC = () => {
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8">
-            <p className="text-base font-semibold text-slate-700 dark:text-slate-300">
-              No matching tools found in this category
+          <div className="text-center py-16 bg-white dark:bg-[#1A242D] rounded-xl border border-[#E9E7DF] dark:border-[#273541] p-8">
+            <p className="text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7]">
+              No matching utilities found in this subcategory
             </p>
-            <p className="text-xs text-slate-400 mt-1">
-              Try adjusting your subcategory filter or search keywords.
+            <p className="text-xs text-[#52616B] mt-1">
+              Try selecting &quot;All Subcategories&quot; or clearing your filter keyword.
             </p>
           </div>
         )}

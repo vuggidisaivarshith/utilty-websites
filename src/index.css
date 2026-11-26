@@ -4,31 +4,54 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100;
+    background-color: #F7F6F2;
+    color: #172B3A;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-color: #121A21;
+    color: #F2F4F7;
+  }
+
+  /* Accessible visible focus indicators */
+  :focus-visible {
+    outline: 2px solid #347568;
+    outline-offset: 2px;
+  }
+
+  /* Tabular numbers for financial and computational results */
+  .tabular-nums, input[type="number"], .font-mono {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Custom scrollbars */
+/* Custom quiet scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: #D5D2C7;
+  border-radius: 3px;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #334454;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #A8A59B;
 }
 
-/* Print specific styles for invoice generator */
+/* Print specific styles for invoice and printable reports */
 @media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
   body * {
     visibility: hidden;
   }

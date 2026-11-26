@@ -7,7 +7,7 @@ type UnitType = 'length' | 'weight' | 'temperature' | 'area' | 'speed' | 'data';
 
 interface UnitDefinition {
   name: string;
-  factor: number; // conversion factor relative to base unit
+  factor: number;
 }
 
 const UNIT_DATA: Record<UnitType, { base: string; units: Record<string, UnitDefinition> }> = {
@@ -82,7 +82,6 @@ export const UnitConverter: React.FC = () => {
   const [fromValue, setFromValue] = useState<number>(10);
   const [copied, setCopied] = useState(false);
 
-  // Conversion algorithm
   const convert = (val: number, from: string, to: string, cat: UnitType): number => {
     if (isNaN(val)) return 0;
     if (from === to) return val;
@@ -144,18 +143,18 @@ export const UnitConverter: React.FC = () => {
         'Use the Swap button to quickly reverse conversion directions.'
       ]}
     >
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-subtle space-y-8">
+      <div className="bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 sm:p-8 shadow-subtle space-y-6">
         
         {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex flex-wrap gap-2 pb-4 border-b border-[#E9E7DF] dark:border-[#273541]">
           {(['length', 'weight', 'temperature', 'area', 'speed', 'data'] as UnitType[]).map((cat) => (
             <button
               key={cat}
               onClick={() => handleCategoryChange(cat)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold capitalize transition-all ${
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold capitalize transition-colors min-h-[36px] ${
                 category === cat
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200'
+                  ? 'bg-[#347568] text-white shadow-subtle'
+                  : 'bg-[#F7F6F2] dark:bg-[#121A21] text-[#52616B] dark:text-[#94A3B8] hover:text-[#172B3A]'
               }`}
             >
               {cat}
@@ -167,20 +166,20 @@ export const UnitConverter: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
           
           {/* From */}
-          <div className="md:col-span-5 space-y-3">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">
-              From
+          <div className="md:col-span-5 space-y-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#52616B]">
+              From Unit
             </label>
             <input
               type="number"
               value={fromValue}
               onChange={(e) => setFromValue(Number(e.target.value))}
-              className="w-full px-4 py-3.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-xl font-black text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full px-3.5 py-2.5 bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] rounded-lg text-lg font-bold tabular-nums text-[#172B3A] dark:text-[#F2F4F7] focus:outline-none focus:ring-1 focus:ring-[#347568] min-h-[44px]"
             />
             <select
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value)}
-              className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none"
+              className="w-full px-3 py-2 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-lg text-xs sm:text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] focus:outline-none min-h-[40px]"
             >
               {Object.entries(UNIT_DATA[category].units).map(([key, def]) => (
                 <option key={key} value={key}>{def.name}</option>
@@ -193,25 +192,26 @@ export const UnitConverter: React.FC = () => {
             <button
               type="button"
               onClick={handleSwap}
-              className="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-xs"
+              className="w-10 h-10 flex items-center justify-center rounded-lg bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#347568] hover:bg-white transition-colors shadow-subtle min-h-[40px]"
               title="Swap units"
+              aria-label="Swap units"
             >
-              <ArrowRightLeft className="w-5 h-5" />
+              <ArrowRightLeft className="w-4 h-4" />
             </button>
           </div>
 
           {/* To */}
-          <div className="md:col-span-5 space-y-3">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">
-              To
+          <div className="md:col-span-5 space-y-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-[#52616B]">
+              To Unit
             </label>
-            <div className="w-full px-4 py-3.5 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 rounded-2xl text-xl font-black text-blue-700 dark:text-blue-300 overflow-x-auto truncate">
+            <div className="w-full px-3.5 py-2.5 bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] rounded-lg text-lg font-bold tabular-nums text-[#347568] dark:text-[#479585] truncate min-h-[44px] flex items-center">
               {toValue.toLocaleString(undefined, { maximumFractionDigits: 6 })}
             </div>
             <select
               value={toUnit}
               onChange={(e) => setToUnit(e.target.value)}
-              className="w-full px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-semibold text-slate-800 dark:text-slate-200 focus:outline-none"
+              className="w-full px-3 py-2 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-lg text-xs sm:text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] focus:outline-none min-h-[40px]"
             >
               {Object.entries(UNIT_DATA[category].units).map(([key, def]) => (
                 <option key={key} value={key}>{def.name}</option>
@@ -221,16 +221,16 @@ export const UnitConverter: React.FC = () => {
         </div>
 
         {/* Copy Result Bar */}
-        <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-            <strong>Formula Result: </strong>
-            {fromValue} {UNIT_DATA[category].units[fromUnit]?.name} = <span className="font-bold text-slate-900 dark:text-white">{toValue.toLocaleString(undefined, { maximumFractionDigits: 6 })}</span> {UNIT_DATA[category].units[toUnit]?.name}
+        <div className="pt-4 border-t border-[#E9E7DF] dark:border-[#273541] flex items-center justify-between">
+          <div className="text-xs sm:text-sm text-[#52616B] dark:text-[#94A3B8]">
+            <strong>Result: </strong>
+            <span className="tabular-nums">{fromValue}</span> {UNIT_DATA[category].units[fromUnit]?.name} = <span className="font-bold text-[#172B3A] dark:text-[#F2F4F7] tabular-nums">{toValue.toLocaleString(undefined, { maximumFractionDigits: 6 })}</span> {UNIT_DATA[category].units[toUnit]?.name}
           </div>
           <button
             onClick={handleCopy}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-600 hover:text-white transition-colors flex items-center space-x-1.5"
+            className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7F6F2] dark:bg-[#121A21] border border-[#E9E7DF] dark:border-[#273541] text-[#172B3A] dark:text-[#F2F4F7] hover:border-[#347568] transition-colors flex items-center space-x-1.5 min-h-[32px]"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[#34704F]" /> : <Copy className="w-3.5 h-3.5" />}
             <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>

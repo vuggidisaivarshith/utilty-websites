@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ToolLayout } from '../../components/layout/ToolLayout';
 import { getToolById } from '../../registry/tools';
-import { Upload, Download, RefreshCw, Check, Shield } from 'lucide-react';
+import { Upload, Download, Shield } from 'lucide-react';
 
 interface Preset {
   id: string;
@@ -48,7 +48,6 @@ export const SocialMediaResizer: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Render to canvas
   useEffect(() => {
     if (!imageSrc || !canvasRef.current) return;
 
@@ -63,12 +62,10 @@ export const SocialMediaResizer: React.FC = () => {
       canvas.width = selectedPreset.width;
       canvas.height = selectedPreset.height;
 
-      // Fill background
       ctx.fillStyle = bgColor;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       if (fitMode === 'cover') {
-        // Crop & fill whole canvas
         const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
         const w = img.width * scale;
         const h = img.height * scale;
@@ -76,7 +73,6 @@ export const SocialMediaResizer: React.FC = () => {
         const y = (canvas.height - h) / 2;
         ctx.drawImage(img, x, y, w, h);
       } else {
-        // Contain entire image without cropping
         const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
         const w = img.width * scale;
         const h = img.height * scale;
@@ -131,20 +127,24 @@ export const SocialMediaResizer: React.FC = () => {
         'Choose "Cover" (crop to fill cleanly) or "Contain" (fit entire photo with background margin).',
         'Download your pixel-perfect high-resolution image with zero server upload.'
       ]}
+      assumptions={[
+        'All image resizing operations occur purely inside your browser memory via the HTML5 Canvas API.',
+        'No source images or processed files are transmitted to or stored on any server.'
+      ]}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Controls Column */}
-        <div className="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-subtle space-y-6">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Preset & Fit</h2>
-            <span className="flex items-center text-xs text-emerald-600 dark:text-emerald-400 font-medium">
-              <Shield className="w-3.5 h-3.5 mr-1" /> Client-Side
+        <div className="lg:col-span-5 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle space-y-5">
+          <div className="flex items-center justify-between pb-3 border-b border-[#E9E7DF] dark:border-[#273541]">
+            <h2 className="text-base font-bold text-[#172B3A] dark:text-[#F2F4F7]">Target Preset</h2>
+            <span className="flex items-center text-xs text-[#34704F] font-semibold">
+              <Shield className="w-3.5 h-3.5 mr-1" /> 100% Client-Side
             </span>
           </div>
 
           {/* Upload Button Area */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            <label className="block text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] mb-2">
               Source Image
             </label>
             <input
@@ -156,40 +156,40 @@ export const SocialMediaResizer: React.FC = () => {
             />
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="w-full py-6 rounded-2xl border-2 border-dashed border-rose-300 dark:border-rose-900/60 hover:bg-rose-50/50 dark:hover:bg-rose-950/20 text-rose-600 dark:text-rose-400 font-semibold text-sm flex flex-col items-center justify-center space-y-2 transition-colors"
+              className="w-full py-5 rounded-lg border border-dashed border-[#D5D2C7] hover:border-[#347568] bg-[#F7F6F2] dark:bg-[#121A21] text-[#172B3A] dark:text-[#F2F4F7] font-semibold text-xs sm:text-sm flex flex-col items-center justify-center space-y-1.5 transition-colors min-h-[44px]"
             >
-              <Upload className="w-6 h-6" />
-              <span>{imageSrc ? 'Change Selected Image' : 'Click to Upload Image'}</span>
-              <span className="text-[11px] text-slate-400 font-normal">PNG, JPG, WebP supported</span>
+              <Upload className="w-5 h-5 text-[#347568]" />
+              <span>{imageSrc ? 'Select a Different Image' : 'Click to Upload Image'}</span>
+              <span className="text-[11px] text-[#52616B] font-normal">PNG, JPG, WebP supported</span>
             </button>
             {originalDimensions && (
-              <div className="mt-2 text-xs text-slate-500 text-center">
+              <div className="mt-2 text-xs text-[#52616B] text-center tabular-nums">
                 Original Size: {originalDimensions.width} × {originalDimensions.height} px
               </div>
             )}
           </div>
 
-          {/* Social Media Preset Select */}
+          {/* Preset Selector */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-              Choose Platform Target
+            <label className="block text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] mb-2">
+              Platform Target Dimensions
             </label>
-            <div className="max-h-60 overflow-y-auto space-y-1.5 pr-1 border border-slate-100 dark:border-slate-800 rounded-2xl p-2">
+            <div className="max-h-56 overflow-y-auto space-y-1 border border-[#E9E7DF] dark:border-[#273541] rounded-lg p-2 bg-[#F7F6F2] dark:bg-[#121A21]">
               {PRESETS.map((preset) => (
                 <button
                   key={preset.id}
                   onClick={() => setSelectedPreset(preset)}
-                  className={`w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between transition-colors ${
+                  className={`w-full text-left px-2.5 py-2 rounded text-xs flex items-center justify-between transition-colors min-h-[36px] ${
                     selectedPreset.id === preset.id
-                      ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 font-bold border border-rose-200 dark:border-rose-800'
-                      : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'
+                      ? 'bg-white dark:bg-[#1A242D] text-[#347568] dark:text-[#479585] font-bold border border-[#E9E7DF] dark:border-[#273541] shadow-subtle'
+                      : 'hover:bg-white/60 dark:hover:bg-[#1A242D]/60 text-[#172B3A] dark:text-[#F2F4F7]'
                   }`}
                 >
                   <div>
                     <span className="font-semibold">{preset.platform}: </span>
                     <span>{preset.name}</span>
                   </div>
-                  <span className="font-mono text-[11px] text-slate-400">
+                  <span className="font-mono text-[11px] text-[#52616B] tabular-nums">
                     {preset.width}×{preset.height}
                   </span>
                 </button>
@@ -197,19 +197,19 @@ export const SocialMediaResizer: React.FC = () => {
             </div>
           </div>
 
-          {/* Fit Mode Options */}
+          {/* Fit Mode */}
           <div>
-            <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-              Scaling Behavior
+            <label className="block text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7] mb-2">
+              Fitting Behavior
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setFitMode('cover')}
-                className={`py-2.5 rounded-xl text-xs font-semibold border transition-all ${
+                className={`py-2 rounded-lg text-xs font-semibold border transition-colors min-h-[38px] ${
                   fitMode === 'cover'
-                    ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 ring-2 ring-rose-500/20'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    ? 'border-[#347568] bg-[#EBF2F0] dark:bg-[#182E29] text-[#347568] dark:text-[#479585]'
+                    : 'border-[#E9E7DF] dark:border-[#273541] text-[#52616B]'
                 }`}
               >
                 Cover (Fill & Crop)
@@ -217,10 +217,10 @@ export const SocialMediaResizer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setFitMode('contain')}
-                className={`py-2.5 rounded-xl text-xs font-semibold border transition-all ${
+                className={`py-2 rounded-lg text-xs font-semibold border transition-colors min-h-[38px] ${
                   fitMode === 'contain'
-                    ? 'border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 ring-2 ring-rose-500/20'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                    ? 'border-[#347568] bg-[#EBF2F0] dark:bg-[#182E29] text-[#347568] dark:text-[#479585]'
+                    : 'border-[#E9E7DF] dark:border-[#273541] text-[#52616B]'
                 }`}
               >
                 Contain (Fit Entire)
@@ -230,7 +230,7 @@ export const SocialMediaResizer: React.FC = () => {
 
           {fitMode === 'contain' && (
             <div>
-              <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-semibold text-[#52616B] mb-1">
                 Background Margin Color
               </label>
               <div className="flex items-center space-x-2">
@@ -238,13 +238,13 @@ export const SocialMediaResizer: React.FC = () => {
                   type="color"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  className="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer p-0.5 bg-transparent"
+                  className="w-8 h-8 rounded border border-[#E9E7DF] cursor-pointer p-0 bg-transparent"
                 />
                 <input
                   type="text"
                   value={bgColor}
                   onChange={(e) => setBgColor(e.target.value)}
-                  className="w-24 px-2 py-1.5 text-xs font-mono border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800"
+                  className="w-24 px-2 py-1 text-xs font-mono border border-[#E9E7DF] dark:border-[#273541] rounded bg-white dark:bg-[#1A242D]"
                 />
               </div>
             </div>
@@ -252,55 +252,55 @@ export const SocialMediaResizer: React.FC = () => {
         </div>
 
         {/* Live Preview & Download */}
-        <div className="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-subtle flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-white dark:bg-[#1A242D] border border-[#E9E7DF] dark:border-[#273541] rounded-xl p-6 shadow-subtle flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E9E7DF] dark:border-[#273541]">
               <div>
-                <span className="text-xs font-bold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#347568] dark:text-[#479585] uppercase tracking-wider">
                   Target Canvas
                 </span>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white mt-0.5">
+                <h3 className="text-sm font-bold text-[#172B3A] dark:text-[#F2F4F7] mt-0.5">
                   {selectedPreset.platform} – {selectedPreset.name}
                 </h3>
               </div>
               <div className="text-right">
-                <span className="text-xs font-bold text-slate-900 dark:text-slate-100 font-mono">
+                <span className="text-xs font-bold text-[#172B3A] dark:text-[#F2F4F7] font-mono tabular-nums">
                   {selectedPreset.width} × {selectedPreset.height} px
                 </span>
-                <span className="text-[11px] text-slate-400 block">
+                <span className="text-[11px] text-[#52616B] block">
                   Aspect {selectedPreset.aspect}
                 </span>
               </div>
             </div>
 
-            {/* Canvas Display Viewport */}
-            <div className="mt-6 flex items-center justify-center min-h-[320px] max-h-[460px] bg-slate-100 dark:bg-slate-950 rounded-2xl p-4 overflow-hidden border border-slate-200 dark:border-slate-800 relative">
+            {/* Canvas Viewport */}
+            <div className="mt-4 flex items-center justify-center min-h-[300px] max-h-[420px] bg-[#F7F6F2] dark:bg-[#121A21] rounded-lg p-4 overflow-hidden border border-[#E9E7DF] dark:border-[#273541] relative">
               {imageSrc ? (
                 <canvas
                   ref={canvasRef}
-                  className="max-h-[400px] max-w-full object-contain shadow-md rounded-lg"
+                  className="max-h-[380px] max-w-full object-contain rounded shadow-subtle"
                 />
               ) : (
-                <div className="text-center p-8 text-slate-400">
-                  <Upload className="w-10 h-10 mx-auto mb-2 text-slate-300 dark:text-slate-700" />
-                  <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">No Image Uploaded</p>
-                  <p className="text-xs text-slate-400 mt-1">Select an image on the left to preview the resizer</p>
+                <div className="text-center p-8 text-[#52616B]">
+                  <Upload className="w-8 h-8 mx-auto mb-2 opacity-40 text-[#347568]" />
+                  <p className="text-sm font-semibold text-[#172B3A] dark:text-[#F2F4F7]">No Image Selected</p>
+                  <p className="text-xs text-[#52616B] mt-0.5">Upload a picture on the left to preview the resized result</p>
                 </div>
               )}
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span className="text-xs text-slate-500">
-              Zero compression loss · Ready for export
+          <div className="mt-6 pt-4 border-t border-[#E9E7DF] dark:border-[#273541] flex items-center justify-between">
+            <span className="text-xs text-[#52616B]">
+              Processed locally with zero quality degradation
             </span>
             <button
               onClick={handleDownload}
               disabled={!imageSrc || isProcessing}
-              className="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 text-white font-bold text-xs sm:text-sm flex items-center space-x-2 shadow-md shadow-rose-500/20 transition-all"
+              className="px-5 py-2.5 rounded-lg bg-[#347568] hover:bg-[#295C52] disabled:opacity-40 text-white font-semibold text-xs sm:text-sm flex items-center space-x-1.5 shadow-subtle transition-colors min-h-[40px]"
             >
               <Download className="w-4 h-4" />
-              <span>{isProcessing ? 'Generating...' : 'Download High-Res'}</span>
+              <span>{isProcessing ? 'Exporting...' : 'Download Image'}</span>
             </button>
           </div>
         </div>
