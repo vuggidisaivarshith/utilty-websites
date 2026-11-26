@@ -1,28 +1,28 @@
 export type CategoryId = 'calculators' | 'students' | 'business' | 'social-media' | 'text-tools';
 
-export type SubcategoryId = 
-  // Calculators
-  | 'Financial'
-  | 'Mathematics'
-  | 'Everyday'
-  | 'Health'
-  | 'Converters'
-  // Student
-  | 'Academic'
-  | 'Attendance'
-  | 'Study Planning'
-  // Business
-  | 'Invoices & Receipts'
-  | 'Estimates & Quotes'
-  | 'Business Finance'
-  // Social Media
-  | 'Social Media Sizes'
-  | 'Image Utilities'
-  // Text
-  | 'Counters'
-  | 'Case & Formatting'
-  | 'Encoding & Dev'
-  | 'Generators';
+export type SubcategoryId =
+  // Calculators (5)
+  | 'Money & Finance'
+  | 'Math & Numbers'
+  | 'Date & Time'
+  | 'Everyday & Measurement'
+  | 'Health & Fitness'
+  // Student Tools (3)
+  | 'Grades & Marks'
+  | 'Attendance & Academics'
+  | 'Study & Productivity'
+  // Business Tools (3)
+  | 'Invoices & Documents'
+  | 'Pricing & Profit'
+  | 'Business Finance & Tax'
+  // Social & Image Tools (3)
+  | 'Social Media Tools'
+  | 'Image Editing'
+  | 'Image Optimization'
+  // Text & Developer Tools (3)
+  | 'Text Analysis & Formatting'
+  | 'Text Cleaning & Conversion'
+  | 'Developer Tools';
 
 export type ToolStatus = 'published' | 'development' | 'planned';
 

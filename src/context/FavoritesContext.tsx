@@ -6,6 +6,7 @@ interface FavoritesContextType {
   toggleFavorite: (toolId: string) => void;
   isFavorite: (toolId: string) => boolean;
   addRecentTool: (toolId: string) => void;
+  clearRecents: () => void;
 }
 
 const FavoritesContext = createContext<FavoritesContextType | undefined>(undefined);
@@ -52,8 +53,12 @@ export const FavoritesProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     });
   };
 
+  const clearRecents = () => {
+    setRecentTools([]);
+  };
+
   return (
-    <FavoritesContext.Provider value={{ favorites, recentTools, toggleFavorite, isFavorite, addRecentTool }}>
+    <FavoritesContext.Provider value={{ favorites, recentTools, toggleFavorite, isFavorite, addRecentTool, clearRecents }}>
       {children}
     </FavoritesContext.Provider>
   );
